@@ -1,0 +1,9 @@
+[
+  {
+    "id": "comparison-finance-q1-vs-last-year",
+    "question": "查看金融事业部2026年1-3月份的含税收入、律师成本、毛利率、运营成本、管理销售费用和净利率与去年2025年1-3月份的对比，差值也给我一列对比",
+    "expected_metrics": ["tax_income", "lawyer_cost", "gross_profit_rate", "operation_cost", "management_sale_expense", "net_profit_rate"],
+    "expected_output_type": "metric_row_period_column",
+    "expected_rules": ["comparison", "difference_column", "single_department"]
+  }
+]

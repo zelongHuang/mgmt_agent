@@ -1,0 +1,5209 @@
+{
+  "database": "mgmt_finance",
+  "tables": [
+    {
+      "name": "account_balances",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "company_id",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_date",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "period",
+          "type": "varchar(10)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "year",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "account_code",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "account_name",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "parent_code",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "account_type",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "opening_balance",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "closing_balance",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "period_change",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ar_collection_target",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "target_id",
+          "type": "int(10) unsigned",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "period_month",
+          "type": "varchar(7)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "target_level",
+          "type": "enum('客户','销售','部门')",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "customer",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "department",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "sales_name",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "target_amount",
+          "type": "decimal(15,2)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "created_by",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ar_department_mapping",
+      "rows": 4,
+      "comment": "",
+      "columns": [
+        {
+          "name": "mapping_id",
+          "type": "int(10) unsigned",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "raw_department",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "customer_keyword",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "business_line",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "sales_name",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "clean_department",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "priority",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "effective_status",
+          "type": "tinyint(4)",
+          "nullable": true,
+          "key": "",
+          "def": "1",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ar_import_batch",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "batch_id",
+          "type": "int(10) unsigned",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "period_month",
+          "type": "varchar(7)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "file_name",
+          "type": "varchar(255)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "file_path",
+          "type": "varchar(500)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "base_date",
+          "type": "date",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": "账龄基准日期"
+        },
+        {
+          "name": "status",
+          "type": "enum('处理中','成功','部分成功','失败')",
+          "nullable": true,
+          "key": "MUL",
+          "def": "'处理中'",
+          "comment": ""
+        },
+        {
+          "name": "total_count",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "success_count",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "fail_count",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "error_log",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "imported_by",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ar_operation_log",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "log_id",
+          "type": "int(10) unsigned",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "object_type",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": "操作对象类型"
+        },
+        {
+          "name": "object_id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": "操作对象ID"
+        },
+        {
+          "name": "action",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": "操作类型"
+        },
+        {
+          "name": "field_name",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "old_value",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "new_value",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "operator",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "operate_time",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "MUL",
+          "def": "current_timestamp()",
+          "comment": ""
+        },
+        {
+          "name": "ip_address",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ar_receivable_snapshot",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "record_id",
+          "type": "int(10) unsigned",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "period_month",
+          "type": "varchar(7)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": "格式: 2026-04"
+        },
+        {
+          "name": "import_batch_id",
+          "type": "int(10) unsigned",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "business_key",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "业务键，用于匹配"
+        },
+        {
+          "name": "source_name",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": "数据来源"
+        },
+        {
+          "name": "internal_code",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "内部编码"
+        },
+        {
+          "name": "accounting_period",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "核算期间"
+        },
+        {
+          "name": "accounting_customer",
+          "type": "varchar(200)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": "核算客户"
+        },
+        {
+          "name": "province",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "省份"
+        },
+        {
+          "name": "region",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "区域"
+        },
+        {
+          "name": "sales_name",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": "销售姓名"
+        },
+        {
+          "name": "raw_department",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "原部门"
+        },
+        {
+          "name": "case_order_no",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "案件单号"
+        },
+        {
+          "name": "case_code",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "案件代码"
+        },
+        {
+          "name": "case_no",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "案件号"
+        },
+        {
+          "name": "car_no",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "车号"
+        },
+        {
+          "name": "plaintiff",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "原告/需求方"
+        },
+        {
+          "name": "defendant",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "被告"
+        },
+        {
+          "name": "remark",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "备注"
+        },
+        {
+          "name": "invoice_no",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "发票号码"
+        },
+        {
+          "name": "receivable_amount",
+          "type": "decimal(15,2)",
+          "nullable": false,
+          "key": "",
+          "def": "0.00",
+          "comment": "应收账款金额"
+        },
+        {
+          "name": "invoice_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "开票日期"
+        },
+        {
+          "name": "age_base_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "账龄基准日期"
+        },
+        {
+          "name": "age_start_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "账龄起算日期"
+        },
+        {
+          "name": "age_months",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "账龄月数"
+        },
+        {
+          "name": "age_bucket",
+          "type": "enum('0-3个月','3-6个月','6-12个月','1-2年','2-3年','3-4年','4-5年','5年以上')",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "时间段"
+        },
+        {
+          "name": "age_group",
+          "type": "enum('一年以下新账','一年以上老账')",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "账龄大类"
+        },
+        {
+          "name": "clean_department",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "清洗后部门"
+        },
+        {
+          "name": "invoice_status",
+          "type": "enum('已开票','未开票')",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "是否开票"
+        },
+        {
+          "name": "receivable_type",
+          "type": "enum('已预估未开票','已开票未回款')",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "应收类别"
+        },
+        {
+          "name": "record_status",
+          "type": "enum('待填报','已提交','已退回','财务审核中','财务已审核','已关账')",
+          "nullable": true,
+          "key": "MUL",
+          "def": "'待填报'",
+          "comment": ""
+        },
+        {
+          "name": "contract_account_period",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "合同账期"
+        },
+        {
+          "name": "collection_process_desc",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "催款过程描述"
+        },
+        {
+          "name": "expected_collection_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "预计回款时间"
+        },
+        {
+          "name": "overdue_reason",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "未开票/未回款原因"
+        },
+        {
+          "name": "recovery_plan",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "回收方案"
+        },
+        {
+          "name": "bad_debt_proposal",
+          "type": "enum('否','是')",
+          "nullable": true,
+          "key": "",
+          "def": "'否'",
+          "comment": "是否为坏账建议"
+        },
+        {
+          "name": "payment_status",
+          "type": "enum('未回款','部分回款','已回款','无需回款/已核销')",
+          "nullable": true,
+          "key": "MUL",
+          "def": "'未回款'",
+          "comment": ""
+        },
+        {
+          "name": "payment_amount",
+          "type": "decimal(15,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": "回款金额"
+        },
+        {
+          "name": "payment_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "回款日期"
+        },
+        {
+          "name": "bad_debt_confirm_status",
+          "type": "enum('未确认','已确认','已核销')",
+          "nullable": true,
+          "key": "",
+          "def": "'未确认'",
+          "comment": ""
+        },
+        {
+          "name": "bad_debt_amount",
+          "type": "decimal(15,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": "坏账金额"
+        },
+        {
+          "name": "finance_review_opinion",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "财务审核意见"
+        },
+        {
+          "name": "created_by",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "updated_by",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": [
+        {
+          "col": "import_batch_id",
+          "ref_table": "ar_import_batch",
+          "ref_col": "batch_id"
+        }
+      ]
+    },
+    {
+      "name": "ar_users",
+      "rows": 6,
+      "comment": "",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "int(10) unsigned",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "username",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "UNI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "password_hash",
+          "type": "varchar(255)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "real_name",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "role",
+          "type": "enum('admin','finance','dept_manager','sales','viewer','importer')",
+          "nullable": false,
+          "key": "MUL",
+          "def": "'sales'",
+          "comment": ""
+        },
+        {
+          "name": "department",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "email",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "phone",
+          "type": "varchar(20)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "is_active",
+          "type": "tinyint(4)",
+          "nullable": true,
+          "key": "",
+          "def": "1",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ar_user_sales_mapping",
+      "rows": 3,
+      "comment": "",
+      "columns": [
+        {
+          "name": "mapping_id",
+          "type": "int(10) unsigned",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "user_id",
+          "type": "int(10) unsigned",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "sales_name",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "department",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "effective_status",
+          "type": "tinyint(4)",
+          "nullable": true,
+          "key": "",
+          "def": "1",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": [
+        {
+          "col": "user_id",
+          "ref_table": "ar_users",
+          "ref_col": "user_id"
+        }
+      ]
+    },
+    {
+      "name": "audit_logs",
+      "rows": 181,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "user_id",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "question",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "generated_sql",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "executed_sql",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "row_count",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "execution_time_ms",
+          "type": "decimal(10,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "error_message",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "ip",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "balance_sheets",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "company_id",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "period",
+          "type": "varchar(10)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "year",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "total_assets",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "current_assets",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "total_liabilities",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "current_liabilities",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "equity",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "budget_executions",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "department",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "year",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "month",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "category",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "subcategory",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "budget_amount",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "actual_amount",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "variance",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "variance_rate",
+          "type": "decimal(5,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "status",
+          "type": "varchar(20)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "cash_flows",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "company_id",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "period",
+          "type": "varchar(10)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "year",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "operating_cf",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "investing_cf",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "financing_cf",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "net_cash_flow",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "companies",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "name",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "department",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "region",
+          "type": "varchar(20)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "conversations",
+      "rows": 21,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "title",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "user_id",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "pinned",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "share_token",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "share_expires",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "conversation_messages",
+      "rows": 53,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "conversation_id",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "role",
+          "type": "varchar(20)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "sql",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "result_summary",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "entities",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "income_statements",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "company_id",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "period",
+          "type": "varchar(10)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "year",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "revenue",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "cost",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "gross_profit",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "operating_expense",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "net_profit",
+          "type": "decimal(18,2)",
+          "nullable": true,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "knex_migrations",
+      "rows": 7,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(10) unsigned",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "batch",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "migration_time",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "knex_migrations_lock",
+      "rows": 1,
+      "comment": "",
+      "columns": [
+        {
+          "name": "index",
+          "type": "int(10) unsigned",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "is_locked",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "login_attempts",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "ip",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "username",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "success",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "management_reports",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "department",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "year",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "month",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "category",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "subcategory",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "''",
+          "comment": ""
+        },
+        {
+          "name": "client",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "''",
+          "comment": ""
+        },
+        {
+          "name": "value",
+          "type": "decimal(18,2)",
+          "nullable": false,
+          "key": "",
+          "def": "0.00",
+          "comment": ""
+        },
+        {
+          "name": "unit",
+          "type": "varchar(20)",
+          "nullable": true,
+          "key": "",
+          "def": "'元'",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_bi_collection_monthly_summary",
+      "rows": 360,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_month",
+          "type": "date",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_year",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "dept_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_analysis",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_type",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_detail_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "amount",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "amount_year_total",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "source_row_count",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "refresh_time",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_bi_department_kpi_monthly",
+      "rows": 564,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_month",
+          "type": "date",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_year",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "dept_name_norm",
+          "type": "varchar(255)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "revenue",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "cost",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "expense",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "collection_amount",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "gross_profit",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "net_profit",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "gross_margin",
+          "type": "decimal(20,6)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "net_margin",
+          "type": "decimal(20,6)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "input_output_ratio",
+          "type": "decimal(20,6)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "refresh_time",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_bi_financial_overview",
+      "rows": 20247,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_granularity",
+          "type": "varchar(16)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_month",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_year",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "company_short_name",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "company_full_name",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "statement_scope",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "statement_type",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "account_item",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "metric_type",
+          "type": "varchar(64)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "metric_kind",
+          "type": "varchar(32)",
+          "nullable": false,
+          "key": "",
+          "def": "'amount'",
+          "comment": ""
+        },
+        {
+          "name": "amount",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "source_row_count",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "refresh_time",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_bi_headcount_data",
+      "rows": 1706,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "month",
+          "type": "varchar(20)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "emp_no",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "emp_name",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "personnel_status",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "office_location",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "belong_company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "position_name",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l1",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l2",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l3",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l4",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "hire_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "last_work_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level_code",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "staff_category",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "formal_trial",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_merged",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l1",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l2",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l3",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l4",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l5",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_project",
+          "type": "varchar(500)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "coefficient",
+          "type": "decimal(10,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "personnel_category",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "department_project",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_bi_headcount_data_copy1",
+      "rows": 1706,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "month",
+          "type": "varchar(20)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "emp_no",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "emp_name",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "personnel_status",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "office_location",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "belong_company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "position_name",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l1",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l2",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l3",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l4",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "hire_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "last_work_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level_code",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "staff_category",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "formal_trial",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_merged",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l1",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l2",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l3",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l4",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l5",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_project",
+          "type": "varchar(500)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "coefficient",
+          "type": "decimal(10,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "personnel_category",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "department_project",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_bi_management_monthly_summary",
+      "rows": 29271,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_month",
+          "type": "date",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_year",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "dept_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_analysis",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_type",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "customer_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level1_subject",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level2_subject",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "metric_kind",
+          "type": "varchar(32)",
+          "nullable": false,
+          "key": "",
+          "def": "'amount'",
+          "comment": ""
+        },
+        {
+          "name": "is_summary_row",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "amount",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "amount_year_total",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "source_row_count",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "refresh_time",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_bi_management_subject_mapped",
+      "rows": 7673,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_month",
+          "type": "date",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_year",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "dept_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_analysis",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_type",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level1_subject",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "metric_group",
+          "type": "varchar(64)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "metric_name",
+          "type": "varchar(64)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "amount",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "amount_year_total",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "source_row_count",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "refresh_time",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_bi_personnel_v20260421",
+      "rows": 25198,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "month",
+          "type": "varchar(20)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "emp_no",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "emp_name",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "labor_fee_company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "salary_social_company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "labor_relation_belong",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "biz_center",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_region",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l1",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l2",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l3",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l4",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l5",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_merged",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "category",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "category_adjusted",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "actual_cost_dept",
+          "type": "varchar(500)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "actual_cost_dept_adjusted",
+          "type": "varchar(500)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "employment_type",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "coefficient",
+          "type": "decimal(10,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "last_work_date",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "remark",
+          "type": "varchar(500)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "analysis_dept",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "company_name_analysis",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_bi_quarterly_analysis",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_year",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "quarter_num",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "year_quarter",
+          "type": "varchar(7)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "dept_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "revenue",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "cost",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "expense",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "collection_amount",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "gross_profit",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "gross_margin",
+          "type": "decimal(20,6)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "refresh_time",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_bi_subject_summary_clean",
+      "rows": 7551,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_month",
+          "type": "date",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_year",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "dept_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_analysis",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_type",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level1_subject",
+          "type": "varchar(255)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "amount",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "amount_year_total",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "source_row_count",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "refresh_time",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_bi_yoy_mom_analysis",
+      "rows": 0,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "metric_name",
+          "type": "varchar(64)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_month",
+          "type": "date",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_year",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "dept_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "current_value",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "previous_month_value",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "same_month_last_year_value",
+          "type": "decimal(20,4)",
+          "nullable": false,
+          "key": "",
+          "def": "0.0000",
+          "comment": ""
+        },
+        {
+          "name": "mom_rate",
+          "type": "decimal(20,6)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "yoy_rate",
+          "type": "decimal(20,6)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "refresh_time",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_dim_date",
+      "rows": 4018,
+      "comment": "",
+      "columns": [
+        {
+          "name": "date_key",
+          "type": "date",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "year_num",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "quarter_num",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "month_num",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "day_num",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "year_month",
+          "type": "varchar(7)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "year_quarter",
+          "type": "varchar(7)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "month_name_cn",
+          "type": "varchar(16)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "quarter_name_cn",
+          "type": "varchar(16)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "is_month_start",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        },
+        {
+          "name": "is_year_start",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_dim_subject_mapping",
+      "rows": 8,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "subject_level",
+          "type": "varchar(32)",
+          "nullable": false,
+          "key": "MUL",
+          "def": "'level1'",
+          "comment": ""
+        },
+        {
+          "name": "source_system",
+          "type": "varchar(64)",
+          "nullable": false,
+          "key": "",
+          "def": "'management_report'",
+          "comment": ""
+        },
+        {
+          "name": "subject_name_norm",
+          "type": "varchar(255)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "metric_group",
+          "type": "varchar(64)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "metric_name",
+          "type": "varchar(64)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "is_active",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "key": "",
+          "def": "1",
+          "comment": ""
+        },
+        {
+          "name": "remark",
+          "type": "varchar(500)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_dwd_accounts_receivable_detail",
+      "rows": 651272,
+      "comment": "应收账款明细-DWD层",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": "自增主键"
+        },
+        {
+          "name": "snapshot_month",
+          "type": "date",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": "快照年月"
+        },
+        {
+          "name": "data_source",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": "数据来源"
+        },
+        {
+          "name": "internal_code",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "内部编码"
+        },
+        {
+          "name": "accounting_period",
+          "type": "date",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "核算期间"
+        },
+        {
+          "name": "customer_name",
+          "type": "varchar(500)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "核算客户"
+        },
+        {
+          "name": "province",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "省份"
+        },
+        {
+          "name": "region",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "区域"
+        },
+        {
+          "name": "sales_person",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "销售"
+        },
+        {
+          "name": "original_department",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "原部门"
+        },
+        {
+          "name": "case_number",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "案件单号"
+        },
+        {
+          "name": "case_code",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "案件代码"
+        },
+        {
+          "name": "case_or_debtor",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "案件号/被追偿人"
+        },
+        {
+          "name": "vehicle_number",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "车号"
+        },
+        {
+          "name": "plaintiff",
+          "type": "varchar(500)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "原告/需求方"
+        },
+        {
+          "name": "defendant",
+          "type": "varchar(500)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "被告"
+        },
+        {
+          "name": "remark",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "备注（合并两个备注列）"
+        },
+        {
+          "name": "invoice_number",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "发票号码"
+        },
+        {
+          "name": "receivable_amount",
+          "type": "decimal(18,2)",
+          "nullable": false,
+          "key": "",
+          "def": "0.00",
+          "comment": "应收账款"
+        },
+        {
+          "name": "invoice_date",
+          "type": "date",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "开票日期"
+        },
+        {
+          "name": "revenue_entity",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "收入主体"
+        },
+        {
+          "name": "department",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "部门"
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": "导入时间"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_dwd_channel_business_annual",
+      "rows": 1013,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "dept_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "data_source",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "currency_unit",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_type",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_analysis",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_year",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "business_type",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "business_detail",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level1_subject",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level2_subject",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "metric_kind",
+          "type": "varchar(32)",
+          "nullable": false,
+          "key": "",
+          "def": "'amount'",
+          "comment": ""
+        },
+        {
+          "name": "amount",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_dwd_channel_business_monthly",
+      "rows": 1056,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "dept_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "data_source",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "currency_unit",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_type",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_analysis",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level1_subject",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level2_subject",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_month",
+          "type": "date",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "source_year",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "metric_kind",
+          "type": "varchar(32)",
+          "nullable": false,
+          "key": "",
+          "def": "'amount'",
+          "comment": ""
+        },
+        {
+          "name": "amount",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "amount_year_total",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_dwd_collection_monthly",
+      "rows": 360,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "dept_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "data_source",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "currency_unit",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_type",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_analysis",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_detail_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_month",
+          "type": "date",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "source_year",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "metric_kind",
+          "type": "varchar(32)",
+          "nullable": false,
+          "key": "",
+          "def": "'amount'",
+          "comment": ""
+        },
+        {
+          "name": "amount",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "amount_year_total",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "is_summary_row",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_dwd_financial_statement",
+      "rows": 20501,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "report_granularity",
+          "type": "varchar(16)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "company_short_name",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "company_full_name",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_year",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_month",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "currency_unit",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "statement_scope",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "statement_type",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "account_item",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "metric_type",
+          "type": "varchar(64)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "metric_kind",
+          "type": "varchar(32)",
+          "nullable": false,
+          "key": "",
+          "def": "'amount'",
+          "comment": ""
+        },
+        {
+          "name": "amount",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_dwd_headcount_data",
+      "rows": 1706,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "month",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "emp_no",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "emp_name",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "personnel_status",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "office_location",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "belong_company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "position_name",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l1",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l2",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l3",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_l4",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "hire_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "last_work_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level_code",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "staff_category",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "formal_trial",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_merged",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l1",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l2",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l3",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l4",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l5",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_project",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "coefficient",
+          "type": "decimal(10,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "personnel_category",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "department_project",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_dwd_management_report_monthly",
+      "rows": 27775,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "dept_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "data_source",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "currency_unit",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_type",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "dept_analysis",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level1_subject",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "level2_subject",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "customer_name_norm",
+          "type": "varchar(255)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "report_month",
+          "type": "date",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "source_year",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "metric_kind",
+          "type": "varchar(32)",
+          "nullable": false,
+          "key": "",
+          "def": "'amount'",
+          "comment": ""
+        },
+        {
+          "name": "amount",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "amount_year_total",
+          "type": "decimal(20,4)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "is_summary_row",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "key": "",
+          "def": "0",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_dwd_personnel_info_v20260421",
+      "rows": 31372,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "month",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "emp_no",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "emp_name",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "labor_fee_company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "salary_social_company",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "labor_relation_belong",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "biz_center",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_region",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l1",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l2",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l3",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l4",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_l5",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "cost_dept_merged",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "category",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "category_adjusted",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "actual_cost_dept",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "actual_cost_dept_adjusted",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "employment_type",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "coefficient",
+          "type": "decimal(10,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "last_work_date",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "remark",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "analysis_dept",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "company_name_analysis",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "mgmt_record_2025_ic_detail",
+      "rows": 25838,
+      "comment": "2025_ic_detail_revenue",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint(20) unsigned",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": "auto_increment_pk"
+        },
+        {
+          "name": "accounting_period",
+          "type": "date",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "核算期间"
+        },
+        {
+          "name": "customer_name",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": "MUL",
+          "def": null,
+          "comment": "客户名称"
+        },
+        {
+          "name": "business_entity",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "MUL",
+          "def": "''",
+          "comment": "经营主体"
+        },
+        {
+          "name": "business_entity_full",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": "",
+          "def": "''",
+          "comment": "经营主体全称"
+        },
+        {
+          "name": "contract_entity",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "",
+          "def": "''",
+          "comment": "合同主体"
+        },
+        {
+          "name": "contract_entity_full",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": "",
+          "def": "''",
+          "comment": "合同主体全称"
+        },
+        {
+          "name": "department",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": "MUL",
+          "def": "''",
+          "comment": "部门"
+        },
+        {
+          "name": "department_manager",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "",
+          "def": "''",
+          "comment": "部门负责人"
+        },
+        {
+          "name": "sales_person",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "销售"
+        },
+        {
+          "name": "product",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": "MUL",
+          "def": "''",
+          "comment": "产品"
+        },
+        {
+          "name": "region",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "区域"
+        },
+        {
+          "name": "estimated_revenue",
+          "type": "decimal(16,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "预估收入"
+        },
+        {
+          "name": "invoice_amount",
+          "type": "decimal(16,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "开票金额"
+        },
+        {
+          "name": "invoice_date_text",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "开票日期"
+        },
+        {
+          "name": "payment_amount",
+          "type": "decimal(16,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "回款金额"
+        },
+        {
+          "name": "payment_date_text",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "回款日期"
+        },
+        {
+          "name": "delivery_dept",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": "MUL",
+          "def": "''",
+          "comment": "交付部门"
+        },
+        {
+          "name": "sales_dept",
+          "type": "varchar(100)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "销售部门"
+        },
+        {
+          "name": "delivery_confirmed_revenue",
+          "type": "decimal(16,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "交付确认收入"
+        },
+        {
+          "name": "sales_confirmed_revenue",
+          "type": "decimal(16,2)",
+          "nullable": false,
+          "key": "MUL",
+          "def": "0.00",
+          "comment": "销售确认收入"
+        },
+        {
+          "name": "estimated_lawyer_fee",
+          "type": "decimal(16,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "预估律师费"
+        },
+        {
+          "name": "actual_lawyer_fee",
+          "type": "decimal(16,2)",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "实付律师费"
+        },
+        {
+          "name": "actual_lawyer_fee_date",
+          "type": "date",
+          "nullable": true,
+          "key": "",
+          "def": "NULL",
+          "comment": "实付律师费日期"
+        },
+        {
+          "name": "case_code",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "案件编码"
+        },
+        {
+          "name": "invoice_no",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": "MUL",
+          "def": "NULL",
+          "comment": "发票号"
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": "created_at"
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "nullable": false,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": "updated_at"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "users",
+      "rows": 2,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "username",
+          "type": "varchar(255)",
+          "nullable": false,
+          "key": "UNI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "password_hash",
+          "type": "varchar(255)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "salt",
+          "type": "varchar(255)",
+          "nullable": false,
+          "key": "",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "role",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "",
+          "def": "'viewer'",
+          "comment": ""
+        },
+        {
+          "name": "departments",
+          "type": "text",
+          "nullable": true,
+          "key": "",
+          "def": "'[]'",
+          "comment": ""
+        },
+        {
+          "name": "active",
+          "type": "int(11)",
+          "nullable": true,
+          "key": "",
+          "def": "1",
+          "comment": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "_migrations",
+      "rows": 3,
+      "comment": "",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int(11)",
+          "nullable": false,
+          "key": "PRI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "filename",
+          "type": "varchar(255)",
+          "nullable": false,
+          "key": "UNI",
+          "def": null,
+          "comment": ""
+        },
+        {
+          "name": "applied_at",
+          "type": "timestamp",
+          "nullable": true,
+          "key": "",
+          "def": "current_timestamp()",
+          "comment": ""
+        }
+      ],
+      "foreign_keys": []
+    }
+  ]
+}

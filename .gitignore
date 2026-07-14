@@ -1,0 +1,9 @@
+.env
+.env.local
+*.log
+*.db
+*.db-*
+tunnel_url.txt
+node_modules/
+outputs/
+work/

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "multi-metric-ip-dept-15m",
+    "question": "现在我需要做一个分析表，分析对象是知识产权事业部，按列排2025年1月到2026年3月的15个月份，按行排收入、成本、毛利、毛利率、运营成本、管理销售费用、净利润、净利率，不需要图",
+    "expected_metrics": ["sales_amount", "cost", "gross_profit", "gross_profit_rate", "operation_cost", "management_sale_expense", "net_profit", "net_profit_rate"],
+    "expected_output_type": "metric_row_period_column",
+    "expected_rules": ["table_only", "single_department", "monthly_columns"]
+  }
+]

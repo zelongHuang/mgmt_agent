@@ -1,0 +1,1540 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>财务智能体 v2 - 完整版</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg:#f8f9fb;--surface:#fff;--surface-hover:#f3f4f6;--border:#e5e7eb;--border-hover:#d1d5db;
+    --text:#111827;--text-secondary:#6b7280;--text-tertiary:#9ca3af;
+    --accent:#6366f1;--accent-light:#eef2ff;--accent-dark:#4f46e5;
+    --success:#059669;--danger:#dc2626;--warning:#d97706;
+    --user-bubble:#6366f1;--user-text:#fff;--code-bg:#f3f4f6;
+    --chart-palette:['#6366f1','#8b5cf6','#ec4899','#f59e0b','#10b981','#3b82f6','#ef4444','#84cc16'];
+    --radius-sm:8px;--radius:12px;--radius-lg:16px;--radius-xl:24px;
+    --shadow-sm:0 1px 2px rgba(0,0,0,0.04);--shadow:0 1px 3px rgba(0,0,0,0.06);
+    --shadow-lg:0 4px 12px rgba(0,0,0,0.06);--transition:0.2s cubic-bezier(0.16,1,0.3,1);
+    --font-mono:'SF Mono','Cascadia Code','Fira Code',Consolas,monospace;
+    --sidebar-w:280px;
+  }
+  .dark {
+    --bg:#0a0a0f;--surface:#14141c;--surface-hover:#1e1e28;--border:#272733;--border-hover:#353545;
+    --text:#e5e7eb;--text-secondary:#9ca3af;--text-tertiary:#6b7280;
+    --accent:#818cf8;--accent-light:#1e1b4b;--accent-dark:#6366f1;
+    --user-bubble:#6366f1;--code-bg:#1a1a24;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100dvh;transition:background var(--transition),color var(--transition);-webkit-font-smoothing:antialiased;overflow:hidden}
+
+  .layout{display:flex;height:100dvh}
+  /* Sidebar */
+  .sidebar{width:var(--sidebar-w);border-right:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;flex-shrink:0;transition:width var(--transition),margin var(--transition);overflow:hidden}
+  .sidebar.collapsed{width:0;border-right:none;padding:0}
+  .sb-header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+  .sb-logo{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+  .sb-logo-icon{width:28px;height:28px;background:var(--accent);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600}
+  .sb-new-btn{padding:6px 12px;border-radius:var(--radius-sm);border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:12px;cursor:pointer;transition:all var(--transition)}
+  .sb-new-btn:hover{background:var(--accent-dark)}
+  .sb-convos{flex:1;overflow-y:auto;padding:8px}
+  .sb-convo{padding:10px 12px;border-radius:var(--radius-sm);cursor:pointer;font-size:13px;margin-bottom:4px;transition:all var(--transition);display:flex;align-items:center;justify-content:space-between}
+  .sb-convo:hover{background:var(--surface-hover)}
+  .sb-convo.active{background:var(--accent-light);color:var(--accent)}
+  .sb-convo-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sb-convo-del{opacity:0;font-size:11px;color:var(--danger);padding:2px 6px;border-radius:4px;transition:all var(--transition)}
+  .sb-convo:hover .sb-convo-del{opacity:0.6}
+  .sb-convo-del:hover{opacity:1!important;background:rgba(220,38,38,0.1)}
+  .sb-empty{text-align:center;padding:24px 16px;color:var(--text-tertiary);font-size:12px}
+
+  /* Main */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .header{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--border);background:var(--surface)}
+  .header h1{font-size:15px;font-weight:600}
+  .header-actions{display:flex;align-items:center;gap:6px}
+  .act-btn{width:34px;height:34px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);transition:all var(--transition)}
+  .act-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+  .export-btn{padding:5px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);font-size:11px;cursor:pointer;transition:all var(--transition);display:inline-flex;align-items:center;gap:4px}
+  .export-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+  .theme-toggle{width:34px;height:34px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);transition:all var(--transition)}
+  .theme-toggle:hover{border-color:var(--border-hover);background:var(--surface-hover)}
+  .sidebar-toggle{width:34px;height:34px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary)}
+
+  /* Templates */
+  .templates{display:flex;gap:6px;padding:8px 20px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border);background:var(--bg)}
+  .templates::-webkit-scrollbar{display:none}
+  .tpl-chip{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);font-size:11px;cursor:pointer;white-space:nowrap;transition:all var(--transition);flex-shrink:0}
+  .tpl-chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+
+  /* Chat */
+  .chat{flex:1;overflow-y:auto;padding:12px 20px 8px;display:flex;flex-direction:column;gap:14px}
+  .welcome{text-align:center;padding:48px 16px 12px}
+  .welcome h2{font-size:20px;font-weight:600;margin-bottom:6px}
+
+  .message{display:flex;gap:8px;max-width:92%;animation:msgIn .3s cubic-bezier(.16,1,.3,1)}
+  @keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .message.user{align-self:flex-end;flex-direction:row-reverse}
+  .message.assistant{align-self:flex-start}
+  .msg-avatar{width:28px;height:28px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+  .user .msg-avatar{background:var(--accent);color:#fff}
+  .assistant .msg-avatar{background:var(--accent-light);color:var(--accent)}
+
+  .msg-bubble{border-radius:var(--radius-lg);padding:12px 16px;font-size:14px;line-height:1.65;box-shadow:var(--shadow-sm);border:1px solid var(--border)}
+  .user .msg-bubble{background:var(--user-bubble);color:var(--user-text);border:none;border-bottom-right-radius:4px}
+  .assistant .msg-bubble{background:var(--surface);border-bottom-left-radius:4px;box-shadow:var(--shadow);max-width:860px;position:relative;overflow:auto;min-width:280px;max-width:95%;min-height:40px;max-height:85vh}
+
+  .sql-block{margin:10px 0 0;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border)}
+  .sql-header{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:var(--code-bg);cursor:pointer;font-size:11px;color:var(--text-tertiary);user-select:none}
+  .sql-body{display:none;padding:10px 14px;background:var(--code-bg);font-family:var(--font-mono);font-size:11px;line-height:1.7;color:var(--text-secondary);overflow-x:auto;white-space:pre-wrap;border-top:1px solid var(--border)}
+
+  .insight-box{margin:10px 0 0;padding:10px 14px;border-radius:var(--radius-sm);background:var(--accent-light);border:1px solid var(--accent);border-left:3px solid var(--accent);font-size:13px;line-height:1.7}
+  .insight-box strong{color:var(--accent-dark)}
+
+  .clarify-card{padding:4px 0}
+  .clarify-header{font-size:14px;font-weight:600;margin-bottom:10px;color:var(--text-primary)}
+  .clarify-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .clarify-tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:12px;background:var(--accent-light);border:1px solid var(--accent);color:var(--accent-dark);font-size:12px}
+  .clarify-enriched{padding:10px 14px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);font-size:13px;line-height:1.6;margin-bottom:10px}
+  .clarify-enriched strong{color:var(--text-primary)}
+  .clarify-questions{margin-bottom:10px}
+  .clarify-q{padding:8px 12px;margin-bottom:6px;border-radius:var(--radius-sm);background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);font-size:13px;line-height:1.5}
+  .clarify-q-item{margin-bottom:10px}
+  .clarify-q-text{padding:8px 12px;border-radius:var(--radius-sm) var(--radius-sm) 0 0;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-bottom:none;font-size:13px;line-height:1.5}
+  .clarify-q-input-wrap,.clarify-reply{display:flex;gap:6px;padding:6px 8px 8px;border-radius:0 0 var(--radius-sm) var(--radius-sm);background:rgba(245,158,11,0.04);border:1px solid rgba(245,158,11,0.3);border-top:none;align-items:center}
+  .clarify-q-input,.clarify-input{flex:1;min-width:0;padding:6px 10px;border-radius:var(--radius-xs);border:1px solid var(--border);font-size:12.5px;line-height:1.4;color:var(--text-primary);background:#fff;outline:none;transition:border-color .2s}
+  .clarify-q-input:focus,.clarify-input:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(99,102,241,.15)}
+  .clarify-q-input::placeholder,.clarify-input::placeholder{color:var(--text-tertiary)}
+  .clarify-q-send,.clarify-btn-reply{flex-shrink:0;padding:5px 14px;border-radius:var(--radius-xs);border:none;background:var(--accent);color:#fff;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .15s}
+  .clarify-q-send:hover,.clarify-btn-reply:hover{filter:brightness(1.1)}
+  .clarify-q-send:disabled,.clarify-btn-reply:disabled{opacity:.5;cursor:not-allowed}
+  .clarify-q-answered{padding:6px 10px;margin-top:4px;border-radius:var(--radius-xs);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);font-size:12px;color:#065f46;display:flex;align-items:center;gap:6px}
+  .clarify-q-answered::before{content:'√';font-weight:700;font-size:11px;color:#059669}
+  .clarify-actions{display:flex;gap:10px;margin-top:12px}
+  .clarify-btn-confirm{padding:8px 20px;border-radius:var(--radius-sm);border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:500;cursor:pointer;transition:all var(--transition)}
+  .clarify-btn-confirm:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .clarify-btn-cancel{padding:8px 20px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);font-size:13px;cursor:pointer;transition:all var(--transition)}
+  .clarify-btn-cancel:hover{border-color:var(--text-secondary);color:var(--text-primary)}
+  .clarify-executing{padding:12px;text-align:center;color:var(--text-secondary);font-size:13px}
+
+  .followup-section{margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+  .followup-label{font-size:11px;color:var(--text-tertiary);margin-bottom:6px;opacity:.7}
+  .followup-btns{display:flex;flex-wrap:wrap;gap:6px}
+  .followup-btn{padding:5px 12px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:12px;cursor:pointer;transition:all .15s;white-space:nowrap}
+  .followup-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-1px)}
+  .followup-btn.done{background:var(--accent);color:#fff;pointer-events:none;opacity:.7}
+
+  .chart-wrap{margin:10px 0;position:relative;border-radius:var(--radius-sm);border:1px solid var(--border);padding:10px 14px 8px;background:var(--surface)}
+  .chart-wrap canvas{max-height:300px;transition:max-height .15s}
+  .chart-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+  .chart-btn{padding:4px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);font-size:11px;cursor:pointer;transition:all var(--transition)}
+  .chart-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+  .chart-type-selector{display:flex;gap:4px;margin-bottom:8px}
+  .ct-btn{padding:3px 8px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text-tertiary);font-size:10px;cursor:pointer;transition:all var(--transition)}
+  .ct-btn.active{border-color:var(--accent);background:var(--accent);color:#fff}
+
+  .data-table-wrap{margin-top:8px;border-radius:var(--radius-sm);border:1px solid var(--border);overflow-x:auto;max-height:300px;overflow-y:auto}
+  .data-table{width:100%;border-collapse:collapse;font-size:12px}
+  .data-table th{padding:8px 12px;background:var(--code-bg);color:var(--text-secondary);font-weight:500;font-size:10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;z-index:1}
+  .data-table td{padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .data-table .num{text-align:right;font-family:var(--font-mono)}
+
+  .result-meta{font-size:11px;color:var(--text-tertiary);margin-top:6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+  /* Input */
+  .input-area{padding:8px 20px 16px;flex-shrink:0}
+  .input-wrap{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:6px;box-shadow:var(--shadow-lg);transition:border-color var(--transition)}
+  .input-wrap:focus-within{border-color:var(--accent)}
+  .input-wrap input{flex:1;border:none;outline:none;background:transparent;padding:10px 12px;font-size:14px;color:var(--text);font-family:inherit}
+  .input-wrap input::placeholder{color:var(--text-tertiary)}
+  .btn-send{width:40px;height:40px;border-radius:var(--radius);border:none;background:var(--accent);color:#fff;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all var(--transition);flex-shrink:0}
+  .btn-send:hover{background:var(--accent-dark);transform:scale(1.04)}
+  .btn-send:active{transform:scale(.95)}
+  .btn-send:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+  .typing{display:flex;gap:4px;padding:4px 0}
+  .typing span{width:6px;height:6px;border-radius:50%;background:var(--text-tertiary);animation:typing 1.4s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes typing{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+
+  /* Sidebar overlay for mobile */
+  .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9}
+
+  @media(max-width:768px){
+    .sidebar{position:fixed;left:-280px;top:0;bottom:0;z-index:10;transition:left var(--transition)}
+    .sidebar.open{left:0}
+    .sidebar-overlay.show{display:block}
+    .sidebar-toggle{display:flex}
+  }
+  @media(min-width:769px){.sidebar-overlay{display:none!important}}
+
+  /* History Panel & Import Dialog */
+  .panel-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:center;justify-content:center;animation:fadeIn .15s}
+  @keyframes fadeIn{from{opacity:0}}
+  .panel{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);max-width:600px;width:92%;max-height:80vh;overflow-y:auto;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+  .panel-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);font-size:14px;font-weight:600}
+  .panel-close{cursor:pointer;width:28px;height:28px;border-radius:50%;border:none;background:transparent;font-size:16px;color:var(--text-secondary);display:flex;align-items:center;justify-content:center}
+  .panel-close:hover{background:var(--surface-hover)}
+  .panel-body{padding:12px 18px 18px}
+  .hist-item{padding:10px 12px;border-radius:var(--radius-sm);cursor:pointer;border:1px solid transparent;margin-bottom:6px;font-size:13px;transition:all var(--transition)}
+  .hist-item:hover{border-color:var(--border);background:var(--surface-hover)}
+  .hist-item .q{color:var(--text);margin-bottom:3px}
+  .hist-item .meta{font-size:11px;color:var(--text-tertiary)}
+  .import-area{border:2px dashed var(--border);border-radius:var(--radius-lg);padding:24px;text-align:center;cursor:pointer;transition:all var(--transition);margin-top:12px}
+  .import-area:hover{border-color:var(--accent);background:var(--accent-light)}
+  .import-area textarea{width:100%;min-height:120px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;font-size:12px;font-family:var(--font-mono);background:var(--code-bg);color:var(--text);resize:vertical;margin-top:10px}
+  .import-area select{padding:6px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px}
+  .btn-sm{padding:6px 14px;border-radius:var(--radius-sm);border:none;background:var(--accent);color:#fff;font-size:12px;cursor:pointer;transition:all var(--transition)}
+  .btn-sm:hover{background:var(--accent-dark)}
+  .btn-sm.secondary{background:var(--surface);border:1px solid var(--border);color:var(--text-secondary)}
+  .btn-sm.secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* Dashboard */
+  .dashboard{padding:10px 20px;border-bottom:1px solid var(--border);background:var(--surface)}
+  .db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+  .db-card{padding:10px 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg)}
+  .db-card:hover{border-color:var(--accent)}
+  .db-label{font-size:11px;color:var(--text-tertiary);margin-bottom:2px}
+  .db-value{font-size:17px;font-weight:600;color:var(--text)}
+  .db-sub{font-size:11px;margin-top:2px}
+  .db-sub.up{color:var(--success)}.db-sub.down{color:var(--danger)}
+  .db-card.alerts{border-color:var(--danger);background:rgba(220,38,38,0.04)}
+  .alert-row td{background:rgba(220,38,38,0.06)!important}
+  .alert-badge{display:inline-block;background:var(--danger);color:#fff;font-size:10px;padding:2px 6px;border-radius:10px;margin-left:6px}
+
+  @media(max-width:640px){
+    .main .header{padding:8px 12px}.chat{padding:8px 12px}.input-area{padding:8px 12px 12px}
+    .message{max-width:96%}.msg-bubble{padding:10px 12px;font-size:13px}
+    .templates{padding:6px 12px}.tpl-chip{padding:4px 8px;font-size:10px}
+    .chart-wrap canvas{max-height:200px}
+    .report-table th,.report-table td{padding:6px 8px;font-size:11px}
+    .report-dim-btn{padding:4px 8px;font-size:10px}
+    .report-month-btn{padding:3px 6px;font-size:10px}
+  }
+
+  /* ========== Report View ========== */
+  .report-view{display:none;flex-direction:column;height:100%;background:#0b1628;flex:1;overflow:hidden}
+  .report-view.active{display:flex}
+  .report-view .report-top{padding:10px 16px;background:#0d1e3a;border-bottom:1px solid #1a3a5c}
+  .report-view .report-year-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .report-view .report-year-label{color:#8aa4c8;font-size:13px;font-weight:500}
+  .report-view .report-year-select{background:#0b1628;border:1px solid #1a3a5c;color:#e0ecff;padding:5px 10px;border-radius:6px;font-size:13px;outline:none}
+  .report-view .report-dims{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .report-view .report-dim-btn{padding:5px 12px;border-radius:4px;border:1px solid #1a3a5c;background:#0d1e3a;color:#8aa4c8;font-size:12px;cursor:pointer;transition:all .2s}
+  .report-view .report-dim-btn:hover{border-color:#3a7bd5;color:#c8d8f0}
+  .report-view .report-dim-btn.active{background:#1a4a8a;border-color:#3a7bd5;color:#fff}
+  .report-view .report-months{display:flex;gap:4px;flex-wrap:wrap}
+  .report-view .report-month-btn{padding:4px 10px;border-radius:4px;border:1px solid #1a3a5c;background:#0d1e3a;color:#8aa4c8;font-size:12px;cursor:pointer;transition:all .2s}
+  .report-view .report-month-btn:hover{border-color:#3a7bd5;color:#c8d8f0}
+  .report-view .report-month-btn.active{background:#1a4a8a;border-color:#3a7bd5;color:#fff}
+  .report-view .report-body{flex:1;overflow:auto;padding:12px 16px}
+  .report-view .report-table{width:100%;border-collapse:collapse;font-size:13px;color:#c8d8f0}
+  .report-view .report-table th{padding:10px 12px;background:#0d1e3a;border-bottom:2px solid #1a3a5c;text-align:left;font-weight:500;color:#8aa4c8;font-size:12px;white-space:nowrap;position:sticky;top:0;z-index:2}
+  .report-view .report-table th.num,.report-view .report-table td.num{text-align:right}
+  .report-view .report-table td{padding:8px 12px;border-bottom:1px solid #132a4a;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .report-view .report-table tr:nth-child(even){background:rgba(13,30,58,0.4)}
+  .report-view .report-table tr:hover{background:rgba(26,74,138,0.2)}
+  .report-view .report-table .cat-row{font-weight:500;color:#e0ecff}
+  .report-view .report-table .subcat-row{color:#a0b8d8;padding-left:28px;font-size:12px}
+  .report-view .report-table .diff-pos{color:#ff6b6b}
+  .report-view .report-table .diff-neg{color:#51cf66}
+  .report-view .report-table .pct-pos{color:#ff6b6b}
+  .report-view .report-table .pct-neg{color:#51cf66}
+  .report-view .report-summary{display:flex;gap:16px;padding:10px 16px;background:#0d1e3a;border-bottom:1px solid #1a3a5c;font-size:12px;color:#8aa4c8}
+  .report-view .report-summary span strong{color:#e0ecff;font-weight:500}
+  .report-view .report-empty{text-align:center;padding:60px 20px;color:#5a7a9a;font-size:14px}
+  .report-view .report-toggle-icon{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;margin-right:4px;cursor:pointer;transition:transform .2s;color:#8aa4c8}
+  .report-view .report-toggle-icon.collapsed{transform:rotate(-90deg)}
+  .report-view .report-loading{text-align:center;padding:40px;color:#8aa4c8;font-size:14px}
+  .report-view .report-ctrl-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .report-view .report-title{color:#e0ecff;font-size:14px;font-weight:600}
+  .report-view .report-refresh-btn{padding:5px 12px;border-radius:4px;border:1px solid #1a3a5c;background:#0d1e3a;color:#8aa4c8;font-size:12px;cursor:pointer;transition:all .2s}
+  .report-view .report-refresh-btn:hover{border-color:#3a7bd5;color:#c8d8f0}
+</style>
+<style media="print">
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; }
+  .print-area h2 { font-size: 18px; margin-bottom: 12px; }
+  .print-area table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  .print-area th, .print-area td { border: 1px solid #ddd; padding: 6px 10px; font-size: 11px; text-align: left; }
+  .print-area .sql-block-print { background: #f5f5f5; padding: 10px; font-family: monospace; font-size: 10px; margin: 8px 0; border-radius: 4px; white-space: pre-wrap; }
+  .print-area .meta { color: #888; font-size: 10px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="sidebar-overlay" id="sbOverlay" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-header">
+      <div class="sb-logo"><div class="sb-logo-icon">F</div>对话列表</div>
+      <button class="sb-new-btn" onclick="newConversation()">+ 新建</button>
+    </div>
+    <div style="padding:8px 12px;border-bottom:1px solid var(--border)">
+      <input type="text" id="convoSearch" placeholder="搜索对话..." oninput="searchConversations(this.value)"
+        style="width:100%;padding:6px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:12px;outline:none">
+    </div>
+    <div class="sb-convos" id="convoList"></div>
+  </aside>
+
+  <div class="main">
+    <div class="header">
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">≡</button>
+        <h1>财务智能体</h1>
+      </div>
+      <div class="header-actions">
+        <button class="act-btn" onclick="toggleView('ratios')" title="财务比率" id="ratiosBtn">比</button>
+        <button class="act-btn" onclick="toggleView('budget')" title="预算偏差" id="budgetBtn">预</button>
+        <button class="act-btn" onclick="showImportDialog()" title="导入 Excel">导</button>
+        <button class="theme-toggle" onclick="toggleTheme()" title="切换主题" id="themeBtn">明</button>
+      </div>
+    </div>
+
+    <div class="templates" id="templates"></div>
+    <!-- Dashboard with Smart Alerts -->
+    <div id="dashboard" class="dashboard" style="display:none">
+      <div class="db-grid">
+        <div class="db-card"><div class="db-label">Q1 总营收</div><div class="db-value" id="dbRevenue">—</div><div class="db-sub" id="dbYoY"></div></div>
+        <div class="db-card"><div class="db-label">毛利润</div><div class="db-value" id="dbGP">—</div></div>
+        <div class="db-card"><div class="db-label">净利润</div><div class="db-value" id="dbNP">—</div></div>
+        <div class="db-card"><div class="db-label">总资产</div><div class="db-value" id="dbAssets">—</div></div>
+        <div class="db-card"><div class="db-label">净现金流</div><div class="db-value" id="dbCF">—</div></div>
+        <div class="db-card alerts" id="dbAlerts" style="display:none;cursor:pointer" onclick="showAnomalyPanel()"><div class="db-label">异常预警</div><div class="db-value" id="dbAlertCount" style="color:var(--danger)">0</div><div class="db-sub" id="dbAlertSummary"></div></div>
+      </div>
+      <!-- Anomaly Detail Panel (expandable) -->
+      <div id="anomalyPanel" style="display:none;margin-top:8px;padding:10px;border-radius:var(--radius);border:1px solid var(--danger);background:rgba(220,38,38,0.04)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <strong style="font-size:13px;color:var(--danger)">异常检测（偏离 2σ）</strong>
+          <button class="chart-btn" onclick="document.getElementById('anomalyPanel').style.display='none'">收起</button>
+        </div>
+        <div id="anomalyList" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+    </div>
+    <div class="chat" id="chat"><div class="welcome" id="welcome"><h2>我能帮你分析财务数据</h2><p style="color:var(--text-secondary);font-size:14px">直接用中文提问，系统会自动查数、生成表格并解释结果。</p></div></div>
+
+    <!-- Financial Ratios View (P0) -->
+    <div class="report-view" id="ratiosView" style="background:var(--bg)">
+      <div class="report-top" style="background:var(--surface);border-color:var(--border)">
+        <div class="report-ctrl-row">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="color:var(--text-secondary);font-size:13px">公司</span>
+            <select id="ratioCompany" onchange="refreshRatios()" style="padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px"></select>
+            <span style="color:var(--text-secondary);font-size:13px">期间</span>
+            <select id="ratioPeriod" onchange="refreshRatios()" style="padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px">
+              <option value="Q1">Q1</option><option value="Q2">Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option>
+            </select>
+            <select id="ratioYear" onchange="refreshRatios()" style="padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px">
+              <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="report-refresh-btn" onclick="refreshRatios()" style="background:var(--surface);border-color:var(--border);color:var(--text-secondary)">刷新</button>
+            <button class="report-refresh-btn" onclick="toggleView('chat')" style="background:var(--surface);border-color:var(--accent);color:var(--accent)">返回对话</button>
+          </div>
+        </div>
+      </div>
+      <div id="ratiosBody" style="flex:1;overflow:auto;padding:16px 20px"></div>
+    </div>
+
+    <!-- Budget Variance View (P0) -->
+    <div class="report-view" id="budgetView" style="background:var(--bg)">
+      <div class="report-top" style="background:var(--surface);border-color:var(--border)">
+        <div class="report-ctrl-row">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="color:var(--text-secondary);font-size:13px">年份</span>
+            <select id="budgetYear" onchange="refreshBudget()" style="padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px">
+              <option value="2025">2025</option><option value="2026">2026</option>
+            </select>
+            <span style="color:var(--text-secondary);font-size:13px">状态</span>
+            <select id="budgetStatus" onchange="refreshBudget()" style="padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px">
+              <option value="">全部</option><option value="green">正常</option><option value="yellow">关注</option><option value="red">预警</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="report-refresh-btn" onclick="refreshBudget()" style="background:var(--surface);border-color:var(--border);color:var(--text-secondary)">刷新</button>
+            <button class="report-refresh-btn" onclick="toggleView('chat')" style="background:var(--surface);border-color:var(--accent);color:var(--accent)">返回对话</button>
+          </div>
+        </div>
+        <div id="budgetSummary" style="display:flex;gap:16px;padding:8px 0;font-size:12px;color:var(--text-secondary)"></div>
+      </div>
+      <div id="budgetBody" style="flex:1;overflow:auto;padding:16px 20px"></div>
+    </div>
+
+    <!-- Report View -->
+    <div class="report-view" id="reportView">
+      <div class="report-top">
+          <div class="report-ctrl-row">
+          <div class="report-year-row">
+            <span class="report-year-label">年份</span>
+            <select class="report-year-select" id="reportYear" onchange="refreshReport()">
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+            </select>
+          </div>
+          <div class="report-title" id="reportTitle">对比分析报表</div>
+          <div style="display:flex;gap:8px">
+            <button class="report-refresh-btn" onclick="refreshReport()">刷新</button>
+            <button class="report-refresh-btn" onclick="toggleView('chat')" style="border-color:#3a7bd5;color:#7fb8ff">返回对话</button>
+          </div>
+        </div>
+        <div class="report-dims" id="reportDims"></div>
+        <div style="color:#8aa4c8;font-size:12px;margin-bottom:6px">月份</div>
+        <div class="report-months" id="reportMonths"></div>
+      </div>
+      <div class="report-summary" id="reportSummary"></div>
+      <div class="report-body" id="reportBody">
+        <div class="report-empty">请选择分析维度和月份</div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrap">
+        <input type="text" id="questionInput" placeholder="试试：近六个月毛利率趋势？" autocomplete="off"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}">
+        <button class="btn-send" id="sendBtn" onclick="sendMessage()">发送</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- History Panel -->
+<div id="historyPanel" class="panel-overlay" style="display:none" onclick="if(event.target===this)closeHistory()">
+  <div class="panel"><div class="panel-header"><span>查询历史</span><button class="panel-close" onclick="closeHistory()">×</button></div>
+  <div class="panel-body" id="historyList">加载中...</div></div>
+</div>
+
+<!-- Import Dialog -->
+<div id="importDialog" class="panel-overlay" style="display:none" onclick="if(event.target===this)closeImport()">
+  <div class="panel"><div class="panel-header"><span>导入 Excel 数据</span><button class="panel-close" onclick="closeImport()">×</button></div>
+  <div class="panel-body">
+    <input type="file" id="excelFile" accept=".xlsx,.xls" onchange="previewExcel(this)" style="display:none">
+    <div class="import-area" onclick="document.getElementById('excelFile').click()" id="dropZone">
+      <div style="font-size:32px;margin-bottom:8px">Excel</div>
+      <div>点击选择 Excel 文件，或拖拽到这里</div>
+      <div style="font-size:11px;color:var(--text-tertiary);margin-top:4px">支持 .xlsx / .xls，自动识别工作表</div>
+    </div>
+    <div id="excelPreview" style="margin-top:12px;font-size:12px;display:none">
+      <div style="margin-bottom:8px"><strong id="previewFileName"></strong> (<span id="previewFileSize"></span>)</div>
+      <div style="margin-bottom:8px">选择工作表：</div>
+      <select id="sheetSelect" style="width:100%;padding:6px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px"></select>
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+        <button class="btn-sm" onclick="doExcelImport()">导入数据</button>
+        <label style="font-size:11px;display:flex;align-items:center;gap:4px;color:var(--text-tertiary)">
+          <input type="checkbox" id="clearBeforeImport" checked> 导入前清空旧数据
+        </label>
+      </div>
+      <div id="importStatus" style="margin-top:8px;font-size:12px;color:var(--text-tertiary)"></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- Hidden print container -->
+<div id="printArea" class="print-area" style="display:none"></div>
+
+<script>
+let chat;
+let input;
+let sendBtn;
+let isProcessing = false;
+let currentConvoId = null;
+let chartInstances = {};
+window._lastTableData = null;
+window._clarifyMap = Object.create(null);
+
+const LS_KEY = 'fa_conversations';
+const CHART_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'];
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function fmtMoney(value) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return value ?? '—';
+  const abs = Math.abs(num);
+  if (abs >= 1e8) return `${(num / 1e8).toFixed(2)}亿`;
+  if (abs >= 1e4) return `${(num / 1e4).toFixed(2)}万`;
+  return `${num.toFixed(2)}元`;
+}
+
+function fmtPct(value) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return value ?? '—';
+  return `${num.toFixed(2)}%`;
+}
+
+function toNumber(value) {
+  if (value === null || value === undefined || value === '') return null;
+  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
+  const text = String(value).trim();
+  if (!text) return null;
+  const isYi = text.includes('亿');
+  const isWan = text.includes('万');
+  const raw = text.replace(/,/g, '').replace(/元/g, '').replace(/%/g, '').replace(/亿/g, '').replace(/万/g, '');
+  let num = Number.parseFloat(raw);
+  if (!Number.isFinite(num)) return null;
+  if (isYi) num *= 1e8;
+  if (isWan) num *= 1e4;
+  return num;
+}
+
+function guessColumnType(label) {
+  const text = String(label || '');
+  if (/率|占比|percent|pct|ratio|margin/i.test(text)) return 'pct';
+  if (/收入|销售额|成本|毛利|毛利润|净利润|费用|资金|资产|负债|金额|总计|合计/i.test(text)) return 'money';
+  return 'text';
+}
+
+function isMonthLike(label) {
+  return /月份|month|^\d{4}-\d{2}$|^\d{1,2}月$/i.test(String(label || ''));
+}
+
+function isSeriesLike(label) {
+  return /部门|事业部|战区|客户|客户名称|公司|企业/i.test(String(label || ''));
+}
+
+const LABEL_FIXUPS = new Map([
+  ['鏈堜唤', '月份'],
+  ['鏈堟暟', '月份'],
+  ['閮ㄩ棬', '部门'],
+  ['瀹㈡埛鍚嶇О', '客户名称'],
+  ['鍚◣鏀跺叆', '含税收入'],
+  ['鎸囨爣', '指标'],
+  ['鍑€鍒╂鼎鐜?', '净利润率'],
+  ['姣涘埄鐜?', '毛利率'],
+  ['閿€鍞', '销售额'],
+  ['鎴愭湰', '成本'],
+  ['閲戦', '金额'],
+  ['鐧惧垎姣?', '百分比'],
+  ['\u70ab\u6cd5', '\u70c1\u6cd5'],
+]);
+
+function normalizeLabel(label) {
+  const text = String(label ?? '');
+  if (!text) return text;
+  return LABEL_FIXUPS.get(text) || text;
+}
+
+function normalizePctNumber(value, original) {
+  const raw = toNumber(original);
+  const num = value ?? raw;
+  if (num === null || num === undefined) return null;
+  return Math.abs(num) <= 1.5 ? num * 100 : num;
+}
+
+function resolveAmountUnitLabel(divisor, vizSpec = {}) {
+  if (vizSpec.unit) {
+    const unit = String(vizSpec.unit).replace(/[()]/g, '');
+    return /元$/.test(unit) ? unit : `${unit}元`;
+  }
+  return '万元';
+}
+
+function resolveReadabilityHints(vizSpec = {}) {
+  return {
+    sparseTicks: !!vizSpec.sparseTicks,
+    expandChartHeight: !!vizSpec.expandChartHeight,
+  };
+}
+
+function resolveAmountDisplayDivisor(vizSpec = {}, data = null) {
+  const explicit = Number(vizSpec.unitValue);
+  if (Number.isFinite(explicit) && explicit > 0) return explicit;
+  return 1e4;
+}
+
+function loadConvos() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (_) { return []; }
+}
+
+function saveConvos(convos) {
+  localStorage.setItem(LS_KEY, JSON.stringify(convos));
+}
+
+function getConvos() {
+  return loadConvos();
+}
+
+function welcomeHtml() {
+  return '<div class="welcome" id="welcome"><h2>财务智能体已就绪</h2><p style="color:var(--text-secondary);font-size:14px">直接输入问题，系统会通过真实后端生成结果。</p></div>';
+}
+
+function newConversation() {
+  const convos = getConvos();
+  const id = `c_${Date.now()}`;
+  convos.unshift({ id, title: '新对话', messages: [], created: Date.now() });
+  saveConvos(convos);
+  currentConvoId = id;
+  renderConvos();
+  renderChat([]);
+}
+
+function switchConvo(id) {
+  const convo = getConvos().find((item) => item.id === id);
+  if (!convo) return;
+  currentConvoId = id;
+  renderConvos();
+  renderChat(convo.messages || []);
+  closeSidebar();
+}
+
+function delConvo(id, event) {
+  if (event) event.stopPropagation();
+  const next = getConvos().filter((item) => item.id !== id);
+  saveConvos(next);
+  if (currentConvoId === id) currentConvoId = next[0]?.id || null;
+  renderConvos();
+  if (currentConvoId) switchConvo(currentConvoId);
+  else if (chat) chat.innerHTML = welcomeHtml();
+}
+
+function saveMessage(role, content, data = null) {
+  const convos = getConvos();
+  const index = convos.findIndex((item) => item.id === currentConvoId);
+  if (index === -1) return;
+  convos[index].messages.push({ role, content, data, timestamp: Date.now() });
+  if (role === 'user' && convos[index].title === '新对话') {
+    convos[index].title = content.length > 24 ? `${content.slice(0, 24)}…` : content;
+  }
+  saveConvos(convos);
+  renderConvos();
+}
+
+function renderConvos(filtered = null) {
+  const list = filtered || getConvos();
+  const el = document.getElementById('convoList');
+  if (!el) return;
+  if (!list.length) {
+    el.innerHTML = '<div class="sb-empty">还没有对话<br>点击“新建”开始</div>';
+    return;
+  }
+  el.innerHTML = list.map((item) => (
+    `<div class="sb-convo${currentConvoId === item.id ? ' active' : ''}" onclick="switchConvo('${item.id}')">` +
+    `<span class="sb-convo-title">${esc(item.title || '新对话')}</span>` +
+    `<span class="sb-convo-del" onclick="delConvo('${item.id}', event)">×</span>` +
+    '</div>'
+  )).join('');
+}
+
+function searchConversations(keyword) {
+  const q = String(keyword || '').trim().toLowerCase();
+  if (!q) return renderConvos();
+  const filtered = getConvos().filter((item) => {
+    const title = String(item.title || '').toLowerCase();
+    const body = (item.messages || []).map((m) => String(m.content || '').toLowerCase()).join('\n');
+    return title.includes(q) || body.includes(q);
+  });
+  renderConvos(filtered);
+}
+
+function normalizeColumns(columns, rows) {
+  if (Array.isArray(columns) && columns.length) {
+    return columns.map((col) => ({
+      k: col.key || col.k || col.label || col.l,
+      l: normalizeLabel(col.label || col.l || col.key || col.k),
+      t: col.type || col.t || guessColumnType(normalizeLabel(col.label || col.l || col.key || col.k)),
+    }));
+  }
+  if (!Array.isArray(rows) || !rows.length) return [];
+  return Object.keys(rows[0]).map((key) => ({ k: key, l: normalizeLabel(key), t: guessColumnType(normalizeLabel(key)) }));
+}
+
+function getChartPlanNeedChart(chartPlan, fallbackType, display) {
+  if (chartPlan && chartPlan.needChart === false) return false;
+  if (display?.needChart === false) return false;
+  const type = chartPlan?.type || fallbackType;
+  return !!(type && type !== 'table');
+}
+
+function getChartPlanType(chartPlan, fallbackType) {
+  return chartPlan?.type || fallbackType || 'table';
+}
+
+function normalizeAskResponse(data) {
+  if (data?.type === 'clarify') {
+    const clarifyId = `clarify_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    window._clarifyMap[clarifyId] = data;
+    return {
+      raw: data,
+      content: '',
+      sql: '',
+      tableData: null,
+      insight: '',
+      reportData: null,
+      allowHtml: true,
+      clarifyId,
+    };
+  }
+  const rows = Array.isArray(data?.rows) ? data.rows : (Array.isArray(data?.table?.rows) ? data.table.rows : []);
+  const columns = normalizeColumns(data?.columns || data?.table?.cols, rows);
+  const chartType = getChartPlanType(data?.chartPlan, data?.chart?.type || data?.type || (columns.length ? 'table' : null));
+  const needChart = getChartPlanNeedChart(data?.chartPlan, chartType, data?.display);
+  const tableData = columns.length ? {
+    cols: columns,
+    rows,
+    type: chartType || 'table',
+    needChart,
+    fromTable: data?.table_source || data?.source || '',
+    vizSpec: data?.vizSpec || null,
+    chartLabel: data?.chart?.label || '',
+    display: data?.display || null,
+    chartPlan: data?.chartPlan || null,
+    queryPlan: data?.queryPlan || null,
+  } : null;
+  const summary = data?.analysis?.summary || data?.analysis?.text || data?.message || '';
+  return {
+    raw: data,
+    content: data?.success === false
+      ? `查询失败：${data.message || data.error || data.error_message || data.error_code || '未知错误'}`
+      : (summary || `${data?.row_count ?? rows.length ?? 0} 条记录${data?.time_ms !== undefined ? ` · ${data.time_ms}ms` : ''}`),
+    sql: data?.sql || '',
+    tableData,
+    insight: summary,
+    reportData: data?.report || null,
+    allowHtml: false,
+  };
+}
+
+function normalizeStoredMessage(message) {
+  if (!message?.data) return { content: message?.content || '', sql: '', tableData: null, insight: '', reportData: null };
+  if (message.data.tableData || message.data.raw) return message.data;
+  return normalizeAskResponse(message.data);
+}
+
+function renderChat(messages) {
+  chat.innerHTML = '';
+  if (!messages || !messages.length) {
+    chat.innerHTML = welcomeHtml();
+    return;
+  }
+  messages.forEach((msg) => {
+    if (msg.role === 'user') {
+      addMsgDOM('user', msg.content);
+    } else {
+      const normalized = normalizeStoredMessage(msg);
+      addMsgDOM('assistant', normalized.content, normalized.sql, normalized.tableData, normalized.insight, normalized.allowHtml, normalized.reportData, normalized.clarifyId);
+    }
+  });
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function renderTable(data) {
+  let html = '<div class="data-table-wrap"><table class="data-table"><thead><tr>';
+  data.cols.forEach((col) => { html += `<th>${esc(col.l)}</th>`; });
+  html += '</tr></thead><tbody>';
+  data.rows.forEach((row) => {
+    html += '<tr>';
+    data.cols.forEach((col) => {
+      const value = row[col.k] === null || row[col.k] === undefined || row[col.k] === '' ? '—' : row[col.k];
+      const cls = col.t === 'money' || col.t === 'pct' || typeof value === 'number' ? 'num' : '';
+      html += `<td class="${cls}">${esc(value)}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody></table></div>';
+  return html;
+}
+
+function toggleSql(headerEl) {
+  const body = headerEl.nextElementSibling;
+  if (!body) return;
+  const open = body.style.display === 'block';
+  body.style.display = open ? 'none' : 'block';
+  const icon = headerEl.querySelector('span:last-child');
+  if (icon) icon.textContent = open ? '▶' : '▼';
+}
+
+function renderClarifyCard(clarifyId) {
+  const data = window._clarifyMap?.[clarifyId];
+  if (!data) return '<div class="clarify-card">澄清信息已失效，请重新发送问题。</div>';
+  const clarifications = Array.isArray(data.clarifications) ? data.clarifications : [];
+  const items = clarifications.map((item) => `<div class="clarify-q">${esc(item)}</div>`).join('');
+  const enriched = data.enrichedQuestion ? `<div class="clarify-enriched"><strong>系统理解为：</strong> ${esc(data.enrichedQuestion)}</div>` : '';
+  return `<div class="clarify-card">
+    <div class="clarify-header">请确认您的查询意图</div>
+    ${enriched}
+    <div class="clarify-questions">${items || '<div class="clarify-q">如果理解无误，请确认执行；如果不对，请直接重新描述。</div>'}</div>
+    <div class="clarify-reply">
+      <input class="clarify-input" id="clarify_input_${clarifyId}" placeholder="补充月份、指标、口径，或直接说要怎么调整 SQL">
+      <button class="clarify-btn-reply" onclick="submitClarifyReply('${clarifyId}', this)">补充后继续</button>
+    </div>
+    <div class="clarify-actions">
+      <button class="clarify-btn-confirm" onclick="confirmClarify('${clarifyId}', this)">确认执行</button>
+      <button class="clarify-btn-cancel" onclick="cancelClarify('${clarifyId}', this)">取消</button>
+    </div>
+  </div>`;
+}
+
+function removeClarifyMessage(clarifyId) {
+  const el = document.querySelector(`.message.assistant[data-clarify-id="${clarifyId}"]`);
+  if (el) el.remove();
+}
+
+function addMsgDOM(role, content, sql = '', tableData = null, insight = '', allowHtml = false, reportData = null, clarifyId = null) {
+  const welcome = document.querySelector('#chat .welcome');
+  if (welcome) welcome.remove();
+  const div = document.createElement('div');
+  div.className = `message ${role}`;
+  if (clarifyId) div.dataset.clarifyId = clarifyId;
+  const avatar = role === 'user' ? '我' : 'AI';
+  let html = '';
+
+  if (role === 'user') {
+    html = `<div class="msg-avatar">${avatar}</div><div class="msg-bubble">${esc(content)}</div>`;
+  } else {
+    html = `<div class="msg-avatar assistant-avatar">${avatar}</div><div class="msg-bubble">`;
+    html += clarifyId ? renderClarifyCard(clarifyId) : `<div>${allowHtml ? content : esc(content)}</div>`;
+    if (insight) html += `<div class="insight-box"><strong>说明：</strong>${esc(insight)}</div>`;
+    if (sql) {
+      html += `<div class="sql-block"><div class="sql-header" onclick="toggleSql(this)"><span>SQL（可展开验证）</span><span>▶</span></div><div class="sql-body" style="display:none">${esc(sql)}<button onclick="copySQL(this)" style="display:block;margin:8px 0 0;padding:4px 10px;border-radius:4px;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);font-size:11px;cursor:pointer">复制 SQL</button></div></div>`;
+    }
+    if (tableData && tableData.cols && tableData.cols.length) {
+      const needChart = getChartPlanNeedChart(tableData.chartPlan, tableData.type, tableData.display) && tableData.needChart !== false;
+      if (needChart) html += `<div class="chart-wrap" id="chart_${Date.now()}"></div>`;
+      html += renderTable(tableData);
+      html += `<div class="result-meta"><span style="font-size:11px">数据来源: <code style="background:var(--code-bg);padding:1px 5px;border-radius:3px">${esc(tableData.fromTable || 'unknown')}</code> · ${tableData.rows.length} 行</span>`;
+      if (needChart) html += ` <button class="export-btn" onclick="exportChartPNG(this)">PNG</button>`;
+      html += ` <button class="export-btn" onclick='exportTableCSV(${JSON.stringify({ cols: tableData.cols, rows: tableData.rows }).replace(/'/g, '&apos;')})'>CSV</button>`;
+      if (sql) html += ` <button class="export-btn" onclick="verifySQL(this)">查看 SQL</button>`;
+      html += `</div>`;
+    }
+    if (reportData) html += `<div style="margin-top:8px"><button class="export-btn" onclick="toggleView('report')">查看报表</button></div>`;
+    html += `</div>`;
+  }
+
+  div.innerHTML = html;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+
+  if (tableData && getChartPlanNeedChart(tableData.chartPlan, tableData.type, tableData.display) && tableData.needChart !== false) {
+    const wrapper = div.querySelector('.chart-wrap');
+    if (wrapper) renderChart(wrapper, tableData);
+  }
+}
+
+function buildChartConfig(data) {
+  if (!data || !Array.isArray(data.rows) || !data.rows.length || !Array.isArray(data.cols) || data.cols.length < 2) return null;
+
+  const vizSpec = data.vizSpec || {};
+  const chartPlan = data.chartPlan || null;
+  const readability = resolveReadabilityHints(vizSpec);
+  const amountDivisor = resolveAmountDisplayDivisor(vizSpec, data);
+  const amountUnitLabel = resolveAmountUnitLabel(amountDivisor, vizSpec);
+  const amountTickLimit = readability.sparseTicks ? 4 : 6;
+  const percentTickLimit = readability.sparseTicks ? 4 : 6;
+  const formatAmountForChart = (value) => {
+    const num = Number(value);
+    if (!Number.isFinite(num)) return value ?? '—';
+    if (amountDivisor !== 1) return `${(num / amountDivisor).toFixed(2)}${amountUnitLabel}`;
+    return fmtMoney(num);
+  };
+  const normalizeAmountNumber = (value) => {
+    if (value === null || value === undefined) return null;
+    const num = Number(value);
+    if (!Number.isFinite(num)) return null;
+    return amountDivisor !== 1 ? num / amountDivisor : num;
+  };
+  const xAxisTitle = normalizeLabel(vizSpec.xAxis || vizSpec.colDim || '');
+  const yAxisTitle = normalizeLabel(vizSpec.yAxis || vizSpec.measure || (amountDivisor !== 1 ? `金额（${amountUnitLabel}）` : '金额'));
+  const monthOverrideCol = /月份|month/i.test(String(vizSpec.xAxis || vizSpec.colDim || ''))
+    ? data.cols.find((col) => isMonthLike(col.l || col.k))
+    : null;
+  if (chartPlan?.needChart === false || chartPlan?.type === 'table') return null;
+  if (chartPlan?.xField && Array.isArray(chartPlan?.series) && chartPlan.series.length) {
+    const planXCol = data.cols.find((col) => col.k === chartPlan.xField || col.l === chartPlan.xField);
+    const xCol = monthOverrideCol || planXCol;
+    const datasets = chartPlan.series
+      .map((series, index) => {
+        const col = data.cols.find((item) => item.k === series.fieldKey || item.l === series.fieldKey);
+        if (!col || !xCol) return null;
+        const isPct = series.valueType === 'percent';
+        return {
+          label: normalizeLabel(series.label || col.l || col.k),
+          data: data.rows.map((row) => {
+            const value = toNumber(row[col.k]);
+            return isPct ? normalizePctNumber(value, row[col.k]) : normalizeAmountNumber(value);
+          }),
+          backgroundColor: (chartPlan.type || data.type) === 'line' ? 'transparent' : `${CHART_COLORS[index % CHART_COLORS.length]}cc`,
+          borderColor: CHART_COLORS[index % CHART_COLORS.length],
+          borderWidth: (chartPlan.type || data.type) === 'line' ? 2.5 : 1.5,
+          tension: 0.3,
+          pointRadius: (chartPlan.type || data.type) === 'line' ? 3 : 0,
+          yAxisID: isPct ? 'yPct' : 'yAmount',
+        };
+      })
+      .filter(Boolean);
+    if (xCol && datasets.length) {
+      const hasPct = datasets.some((item) => item.yAxisID === 'yPct');
+      const hasAmount = datasets.some((item) => item.yAxisID === 'yAmount');
+      return {
+        type: chartPlan.type || data.type || 'line',
+        data: {
+          labels: data.rows.map((row) => String(row[xCol.k] ?? '')),
+          datasets,
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top' },
+            tooltip: {
+              callbacks: {
+                label(ctx) {
+                  const value = ctx.parsed?.y;
+                  return `${ctx.dataset.label}: ${ctx.dataset.yAxisID === 'yPct' ? fmtPct(value) : formatAmountForChart(amountDivisor !== 1 ? value * amountDivisor : value)}`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: {
+              title: { display: !!xAxisTitle, text: xAxisTitle },
+            },
+            yAmount: {
+              position: 'left',
+              beginAtZero: true,
+              display: hasAmount,
+              ticks: { callback: (v) => formatAmountForChart(amountDivisor !== 1 ? Number(v) * amountDivisor : v), maxTicksLimit: amountTickLimit, autoSkip: true },
+              title: { display: hasAmount, text: yAxisTitle },
+            },
+            yPct: {
+              position: 'right',
+              beginAtZero: true,
+              display: hasPct,
+              grid: { drawOnChartArea: false },
+              ticks: { callback: (v) => fmtPct(v), maxTicksLimit: percentTickLimit, autoSkip: true },
+              title: { display: hasPct, text: '百分比' },
+            },
+          },
+        },
+      };
+    }
+  }
+  const monthCol = data.cols.find((col) => isMonthLike(col.l || col.k));
+  const seriesCol = data.cols.find((col) => isSeriesLike(col.l || col.k) && col !== monthCol);
+  const measureCols = data.cols.filter((col) => col !== monthCol && col !== seriesCol && data.rows.some((row) => toNumber(row[col.k]) !== null));
+  const monthValueCols = data.cols.slice(1).filter((col) => isMonthLike(col.l || col.k));
+
+  if (chartPlan?.datasetMode === 'rows-as-series' && monthValueCols.length >= 2) {
+    const labelCol = data.cols[0];
+    const datasets = data.rows.map((row, index) => {
+      const planSeries = Array.isArray(chartPlan.series) ? chartPlan.series[index] : null;
+      const valueType = planSeries?.valueType || 'amount';
+      return {
+        label: planSeries?.label || String(row[labelCol.k] ?? `系列${index + 1}`),
+        data: monthValueCols.map((col) => {
+          const value = toNumber(row[col.k]);
+          return valueType === 'percent' ? normalizePctNumber(value, row[col.k]) : normalizeAmountNumber(value);
+        }),
+        backgroundColor: (chartPlan.type || data.type) === 'line' ? 'transparent' : `${CHART_COLORS[index % CHART_COLORS.length]}cc`,
+        borderColor: CHART_COLORS[index % CHART_COLORS.length],
+        borderWidth: (chartPlan.type || data.type) === 'line' ? 2.5 : 1.5,
+        tension: 0.3,
+        pointRadius: (chartPlan.type || data.type) === 'line' ? 3 : 0,
+        yAxisID: valueType === 'percent' ? 'yPct' : 'yAmount',
+      };
+    });
+    return {
+      type: chartPlan.type || data.type || 'line',
+      data: { labels: monthValueCols.map((col) => col.l), datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top' },
+          tooltip: {
+            callbacks: {
+              label(ctx) {
+                const value = ctx.parsed?.y;
+                return `${ctx.dataset.label}: ${ctx.dataset.yAxisID === 'yPct' ? fmtPct(value) : formatAmountForChart(amountDivisor !== 1 ? value * amountDivisor : value)}`;
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            title: { display: !!xAxisTitle, text: xAxisTitle || '月份' },
+          },
+          yAmount: {
+            position: 'left',
+            beginAtZero: true,
+            display: datasets.some((d) => d.yAxisID === 'yAmount'),
+            ticks: { callback: (v) => formatAmountForChart(amountDivisor !== 1 ? Number(v) * amountDivisor : v), maxTicksLimit: amountTickLimit, autoSkip: true },
+            title: { display: datasets.some((d) => d.yAxisID === 'yAmount'), text: yAxisTitle },
+          },
+          yPct: {
+            position: 'right',
+            beginAtZero: true,
+            display: datasets.some((d) => d.yAxisID === 'yPct'),
+            grid: { drawOnChartArea: false },
+            ticks: { callback: (v) => fmtPct(v), maxTicksLimit: percentTickLimit, autoSkip: true },
+            title: { display: datasets.some((d) => d.yAxisID === 'yPct'), text: '百分比' },
+          },
+        },
+      },
+    };
+  }
+
+  if (
+    monthValueCols.length >= 2 &&
+    data.cols[0] &&
+    !isMonthLike(data.cols[0].l || data.cols[0].k) &&
+    data.rows.some((row) => monthValueCols.some((col) => toNumber(row[col.k]) !== null)) &&
+    (vizSpec.colDim || vizSpec.rowDim || /客户|部门|公司/.test(data.cols[0].l || data.cols[0].k))
+  ) {
+    const labelCol = data.cols[0];
+    const usePctAxis = /率|占比|percent|pct|ratio|margin/i.test(String(vizSpec.measure || ''));
+    const datasets = data.rows
+      .filter((row) => monthValueCols.some((col) => toNumber(row[col.k]) !== null))
+      .slice(0, 12)
+      .map((row, index) => ({
+        label: String(row[labelCol.k] ?? `系列${index + 1}`),
+        data: monthValueCols.map((col) => {
+          const value = toNumber(row[col.k]);
+          return usePctAxis ? normalizePctNumber(value, row[col.k]) : normalizeAmountNumber(value);
+        }),
+        backgroundColor: data.type === 'line' ? 'transparent' : `${CHART_COLORS[index % CHART_COLORS.length]}cc`,
+        borderColor: CHART_COLORS[index % CHART_COLORS.length],
+        borderWidth: data.type === 'line' ? 2.5 : 1.5,
+        tension: 0.3,
+        pointRadius: data.type === 'line' ? 3 : 0,
+        yAxisID: usePctAxis ? 'yPct' : 'yAmount',
+      }));
+    if (!datasets.length) return null;
+    return {
+      type: data.type === 'line' ? 'line' : 'bar',
+      data: { labels: monthValueCols.map((col) => col.l), datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top' },
+          tooltip: {
+            callbacks: {
+              label(ctx) {
+                const value = ctx.parsed?.y;
+                return `${ctx.dataset.label}: ${ctx.dataset.yAxisID === 'yPct' ? fmtPct(value) : formatAmountForChart(amountDivisor !== 1 ? value * amountDivisor : value)}`;
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            title: { display: !!xAxisTitle, text: xAxisTitle || '月份' },
+          },
+          yAmount: {
+            position: 'left',
+            beginAtZero: true,
+            display: !usePctAxis,
+            ticks: { callback: (v) => formatAmountForChart(amountDivisor !== 1 ? Number(v) * amountDivisor : v), maxTicksLimit: amountTickLimit, autoSkip: true },
+            title: { display: !usePctAxis, text: yAxisTitle },
+          },
+          yPct: {
+            position: 'right',
+            beginAtZero: true,
+            display: usePctAxis,
+            grid: { drawOnChartArea: false },
+            ticks: { callback: (v) => fmtPct(v), maxTicksLimit: percentTickLimit, autoSkip: true },
+            title: { display: usePctAxis, text: '百分比' },
+          },
+        },
+      },
+    };
+  }
+
+  if (monthCol && seriesCol && measureCols.length >= 1) {
+    const labelKeys = [...new Set(data.rows.map((row) => String(row[monthCol.k] ?? '')))];
+    const seriesKeys = [...new Set(data.rows.map((row) => String(row[seriesCol.k] ?? '')))];
+    const datasets = [];
+    measureCols.forEach((measureCol) => {
+      const isPct = measureCol.t === 'pct' || /率|占比|percent|pct|ratio|margin/i.test(measureCol.l || measureCol.k);
+      seriesKeys.forEach((seriesName, index) => {
+        datasets.push({
+          label: measureCols.length === 1 ? seriesName : `${seriesName} - ${measureCol.l}`,
+          data: labelKeys.map((label) => {
+            const row = data.rows.find((item) => String(item[seriesCol.k] ?? '') === seriesName && String(item[monthCol.k] ?? '') === label);
+            const value = toNumber(row?.[measureCol.k]);
+            return isPct ? normalizePctNumber(value, row?.[measureCol.k]) : normalizeAmountNumber(value);
+          }),
+          backgroundColor: (chartPlan?.type || data.type) === 'line' ? 'transparent' : `${CHART_COLORS[datasets.length % CHART_COLORS.length]}cc`,
+          borderColor: CHART_COLORS[datasets.length % CHART_COLORS.length],
+          borderWidth: (chartPlan?.type || data.type) === 'line' ? 2.5 : 1.5,
+          tension: 0.3,
+          pointRadius: (chartPlan?.type || data.type) === 'line' ? 3 : 0,
+          yAxisID: isPct ? 'yPct' : 'yAmount',
+        });
+      });
+    });
+    const hasPct = datasets.some((item) => item.yAxisID === 'yPct');
+    const hasAmount = datasets.some((item) => item.yAxisID === 'yAmount');
+
+    return {
+      type: chartPlan?.type || (data.type === 'line' ? 'line' : 'bar'),
+      data: { labels: labelKeys, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top' },
+          tooltip: {
+            callbacks: {
+              label(ctx) {
+                const value = ctx.parsed?.y;
+                return `${ctx.dataset.label}: ${ctx.dataset.yAxisID === 'yPct' ? fmtPct(value) : formatAmountForChart(amountDivisor !== 1 ? value * amountDivisor : value)}`;
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            title: { display: !!xAxisTitle, text: xAxisTitle || normalizeLabel(monthCol?.l || monthCol?.k || '') },
+          },
+          yAmount: {
+            position: 'left',
+            beginAtZero: true,
+            display: hasAmount,
+            ticks: { callback: (v) => formatAmountForChart(amountDivisor !== 1 ? Number(v) * amountDivisor : v), maxTicksLimit: amountTickLimit, autoSkip: true },
+            title: { display: hasAmount, text: yAxisTitle },
+          },
+          yPct: {
+            position: 'right',
+            beginAtZero: true,
+            display: hasPct,
+            grid: { drawOnChartArea: false },
+            ticks: { callback: (v) => fmtPct(v), maxTicksLimit: percentTickLimit, autoSkip: true },
+            title: { display: hasPct, text: '百分比' },
+          },
+        },
+      },
+    };
+  }
+
+  const labelCol = monthCol || data.cols[0];
+  const valueCols = data.cols.filter((col) => col !== labelCol && data.rows.some((row) => toNumber(row[col.k]) !== null));
+  if (!valueCols.length) return null;
+
+  const labels = data.rows.map((row) => String(row[labelCol.k] ?? ''));
+  const percentSeries = valueCols.filter((col) => col.t === 'pct' || /率|占比|percent|pct|ratio|margin/i.test(col.l || col.k));
+  const amountSeries = valueCols.filter((col) => !percentSeries.includes(col));
+  const hasPercent = percentSeries.length > 0;
+
+  const datasets = valueCols.map((col, index) => {
+    const isPct = percentSeries.includes(col);
+    return {
+      label: normalizeLabel(col.l),
+      data: data.rows.map((row) => {
+        const value = toNumber(row[col.k]);
+        return isPct ? normalizePctNumber(value, row[col.k]) : normalizeAmountNumber(value);
+      }),
+      backgroundColor: data.type === 'line' ? 'transparent' : `${CHART_COLORS[index % CHART_COLORS.length]}cc`,
+      borderColor: CHART_COLORS[index % CHART_COLORS.length],
+      borderWidth: data.type === 'line' ? 2.5 : 1.5,
+      tension: 0.3,
+      pointRadius: data.type === 'line' ? 3 : 0,
+      yAxisID: isPct ? 'yPct' : 'yAmount',
+    };
+  });
+
+  return {
+    type: data.type === 'line' ? 'line' : 'bar',
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top' },
+          tooltip: {
+            callbacks: {
+              label(ctx) {
+                const value = ctx.parsed?.y;
+                return `${ctx.dataset.label}: ${ctx.dataset.yAxisID === 'yPct' ? fmtPct(value) : formatAmountForChart(amountDivisor !== 1 ? value * amountDivisor : value)}`;
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            title: { display: !!xAxisTitle, text: xAxisTitle || normalizeLabel(labelCol?.l || labelCol?.k || '') },
+          },
+          yAmount: {
+            position: 'left',
+            beginAtZero: true,
+            display: amountSeries.length > 0,
+            ticks: { callback: (v) => formatAmountForChart(amountDivisor !== 1 ? Number(v) * amountDivisor : v), maxTicksLimit: amountTickLimit, autoSkip: true },
+            title: { display: amountSeries.length > 0, text: yAxisTitle },
+          },
+        yPct: {
+          position: 'right',
+          beginAtZero: true,
+          display: hasPercent,
+          grid: { drawOnChartArea: false },
+          ticks: { callback: (v) => fmtPct(v), maxTicksLimit: percentTickLimit, autoSkip: true },
+          title: { display: hasPercent, text: '百分比' },
+        },
+      },
+    },
+  };
+}
+
+function renderChart(wrapper, data) {
+  if (!wrapper || !window.Chart) return;
+  const config = buildChartConfig(data);
+  if (!config) {
+    wrapper.remove();
+    return;
+  }
+  const readability = resolveReadabilityHints(data?.vizSpec || {});
+  wrapper.style.minHeight = readability.expandChartHeight ? '380px' : '300px';
+  const canvas = document.createElement('canvas');
+  canvas.style.maxHeight = readability.expandChartHeight ? '380px' : '300px';
+  wrapper.innerHTML = '';
+  wrapper.appendChild(canvas);
+  const chartId = `chart_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  chartInstances[chartId] = new Chart(canvas.getContext('2d'), config);
+}
+
+function copySQL(button) {
+  const body = button.closest('.sql-body');
+  if (!body) return;
+  const text = body.innerText.replace('复制 SQL', '').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const original = button.textContent;
+    button.textContent = '已复制';
+    setTimeout(() => { button.textContent = original; }, 1200);
+  }).catch(() => {});
+}
+
+function exportChartPNG(button) {
+  const canvas = button.closest('.msg-bubble')?.querySelector('.chart-wrap canvas');
+  if (!canvas) return;
+  const link = document.createElement('a');
+  link.href = canvas.toDataURL('image/png');
+  link.download = `chart-${Date.now()}.png`;
+  link.click();
+}
+
+function exportTableCSV(payload) {
+  if (!payload || !Array.isArray(payload.cols) || !Array.isArray(payload.rows)) return;
+  const header = payload.cols.map((c) => `"${String(c.l || c.k).replace(/"/g, '""')}"`).join(',');
+  const rows = payload.rows.map((row) => payload.cols.map((c) => `"${String(row[c.k] ?? '').replace(/"/g, '""')}"`).join(','));
+  const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `table-${Date.now()}.csv`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+function verifySQL(button) {
+  const body = button.closest('.msg-bubble')?.querySelector('.sql-body');
+  if (body) body.style.display = 'block';
+}
+
+function exportPDF() {}
+function attachDrillDown() {}
+function renderTemplates() {
+  const host = document.getElementById('templates');
+  if (!host) return;
+  const samples = [
+    '帮我生成一张表，不需要图，按月份看金融事业部收入成本毛利',
+    '法羽 2025年1月到2026年3月 每月净利润趋势',
+    '内容平台事业部 近12个月 收入、成本、净利润 对比',
+  ];
+  host.innerHTML = samples.map((text) => `<button class="tpl-chip" onclick="useTemplate('${esc(text)}')">${esc(text)}</button>`).join('');
+}
+function setupExcelDrop() {}
+function startDashboard() {}
+function showOnboarding() {}
+function shouldShowOnboarding() { return false; }
+function useTemplate(text) {
+  if (!input) return;
+  input.value = text;
+  input.focus();
+}
+
+function toggleTheme() { document.documentElement.classList.toggle('dark'); }
+function toggleSidebar() { document.getElementById('sidebar')?.classList.toggle('open'); document.getElementById('sbOverlay')?.classList.toggle('show'); }
+function closeSidebar() { document.getElementById('sidebar')?.classList.remove('open'); document.getElementById('sbOverlay')?.classList.remove('show'); }
+
+function toggleView(view) {
+  ['ratiosView', 'budgetView', 'reportView'].forEach((id) => document.getElementById(id)?.classList.remove('active'));
+  const templates = document.getElementById('templates');
+  const inputArea = document.querySelector('.input-area');
+  if (view === 'chat') {
+    if (templates) templates.style.display = '';
+    if (inputArea) inputArea.style.display = '';
+    return;
+  }
+  const targetMap = { ratios: 'ratiosView', budget: 'budgetView', report: 'reportView' };
+  const target = document.getElementById(targetMap[view] || '');
+  if (target) target.classList.add('active');
+  if (templates) templates.style.display = 'none';
+  if (inputArea) inputArea.style.display = 'none';
+}
+
+function refreshRatios() {
+  const body = document.getElementById('ratiosBody');
+  const select = document.getElementById('ratioCompany');
+  if (select && !select.options.length) {
+    ['金融事业部', '法羽', '内容平台事业部', '跃迁'].forEach((name) => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      select.appendChild(opt);
+    });
+  }
+  if (body) {
+    const company = select?.value || '金融事业部';
+    const year = document.getElementById('ratioYear')?.value || '2026';
+    const period = document.getElementById('ratioPeriod')?.value || 'Q1';
+    body.innerHTML = `<div class="report-empty">${company} ${year} ${period} 财务比率视图恢复中。主查询对话已可使用，专项视图我会继续补全。</div>`;
+  }
+}
+function refreshBudget() {
+  const body = document.getElementById('budgetBody');
+  const summary = document.getElementById('budgetSummary');
+  if (summary) summary.innerHTML = '<span>预算偏差视图恢复中</span><span>建议先从主对话区发起查询</span>';
+  if (body) body.innerHTML = '<div class="report-empty">预算偏差明细视图恢复中。当前主查询、表格展示、状态提示已优先恢复。</div>';
+}
+function refreshReport() {
+  const body = document.getElementById('reportBody');
+  if (body) body.innerHTML = '<div class="report-empty">报表视图恢复中。你可以先在对话区继续发起查询。</div>';
+}
+function renderReportControls() {}
+
+function showHistory() {
+  const panel = document.getElementById('historyPanel');
+  const list = document.getElementById('historyList');
+  if (panel) panel.style.display = 'flex';
+  if (list) {
+    const convos = getConvos();
+    list.innerHTML = convos.length
+      ? convos.map((item) => `<div class="hist-item" onclick="switchConvo('${item.id}');closeHistory()"><div class="q">${esc(item.title)}</div><div class="meta">${new Date(item.created).toLocaleString()}</div></div>`).join('')
+      : '暂无历史记录';
+  }
+}
+
+function closeHistory() { const panel = document.getElementById('historyPanel'); if (panel) panel.style.display = 'none'; }
+function showImportDialog() { const panel = document.getElementById('importDialog'); if (panel) panel.style.display = 'flex'; }
+function closeImport() { const panel = document.getElementById('importDialog'); if (panel) panel.style.display = 'none'; }
+function previewExcel() {}
+function doExcelImport() {}
+
+function showAnomalyPanel() {
+  const panel = document.getElementById('anomalyPanel');
+  if (!panel) return;
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+}
+
+function setupDragDrop() {
+  const area = document.getElementById('dropZone');
+  if (!area) return;
+  ['dragenter', 'dragover'].forEach((eventName) => {
+    area.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      area.style.borderColor = 'var(--accent)';
+    });
+  });
+  ['dragleave', 'drop'].forEach((eventName) => {
+    area.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      area.style.borderColor = 'var(--border)';
+    });
+  });
+}
+
+function isPureTransformRequest(question) {
+  const q = String(question || '').trim();
+  const historyRef = /(上一张|上面|刚才|这个结果|这张表|当前表|刚刚)/;
+  const transformVerb = /(转置|行列调换|换过来|反了|横过来|竖过来|横竖切换|调换一下)/;
+  if (!historyRef.test(q) || !transformVerb.test(q)) return false;
+  const stripped = q.replace(historyRef, '').replace(transformVerb, '');
+  const explicitNewQuery = /(金融事业部|法羽|内容平台事业部|跃迁|阿里事业部|京东事业部|知识产权业务部|\d{4}年|\d{4}-\d{1,2}|收入|销售额|成本|毛利|毛利润|净利润|运营成本|管理销售费用|月份|指标)/;
+  return !explicitNewQuery.test(stripped);
+}
+
+function buildPreviousTablePayload(tableData) {
+  if (!tableData || !Array.isArray(tableData.cols) || !Array.isArray(tableData.rows)) return null;
+  return { columns: tableData.cols.map((col) => ({ key: col.k, label: col.l, type: col.t })), rows: tableData.rows };
+}
+
+async function sendMessage() {
+  if (isProcessing) return;
+  const question = String(input?.value || '').trim();
+  if (!question) return;
+  if (!currentConvoId) newConversation();
+  addMsgDOM('user', question);
+  saveMessage('user', question);
+  input.value = '';
+  isProcessing = true;
+  sendBtn.disabled = true;
+
+  const typing = document.createElement('div');
+  typing.className = 'message assistant';
+  typing.innerHTML = '<div class="msg-avatar assistant-avatar">AI</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+  chat.appendChild(typing);
+  chat.scrollTop = chat.scrollHeight;
+
+  try {
+    const previousTable = isPureTransformRequest(question) ? buildPreviousTablePayload(window._lastTableData) : null;
+    const shouldClarify = !previousTable && /不是.+而是|我指的是|我的意思是|先确认|请先确认|不确定的话先问我/i.test(question);
+    const response = await fetch('/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, conversationId: currentConvoId, clarify: shouldClarify, previousTable }),
+    });
+    const data = await response.json();
+    typing.remove();
+    const normalized = normalizeAskResponse(data);
+    addMsgDOM('assistant', normalized.content, normalized.sql, normalized.tableData, normalized.insight, normalized.allowHtml, normalized.reportData, normalized.clarifyId);
+    saveMessage('assistant', normalized.content, normalized);
+    window._lastTableData = normalized.tableData;
+  } catch (error) {
+    typing.remove();
+    const message = `请求失败：${error?.message || '未知错误'}`;
+    addMsgDOM('assistant', message);
+    saveMessage('assistant', message, { content: message, sql: '', tableData: null, insight: '', reportData: null });
+  } finally {
+    isProcessing = false;
+    sendBtn.disabled = false;
+  }
+}
+
+async function confirmClarify(clarifyId, button) {
+  const payload = window._clarifyMap?.[clarifyId];
+  if (!payload) return;
+  if (button) button.disabled = true;
+  try {
+    const response = await fetch('/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: payload.question,
+        conversationId: currentConvoId,
+        clarify: false,
+        confirmed: true,
+        enrichedQuestion: payload.enrichedQuestion || payload.question,
+      }),
+    });
+    const data = await response.json();
+    const normalized = normalizeAskResponse(data);
+    removeClarifyMessage(clarifyId);
+    addMsgDOM('assistant', normalized.content, normalized.sql, normalized.tableData, normalized.insight, normalized.allowHtml, normalized.reportData, normalized.clarifyId);
+    saveMessage('assistant', normalized.content, normalized);
+    window._lastTableData = normalized.tableData;
+    delete window._clarifyMap?.[clarifyId];
+  } catch (_) {
+    addMsgDOM('assistant', '确认后执行失败，请重试。');
+  }
+}
+
+async function submitClarifyReply(clarifyId, button) {
+  const payload = window._clarifyMap?.[clarifyId];
+  const inputEl = document.getElementById(`clarify_input_${clarifyId}`);
+  const reply = String(inputEl?.value || '').trim();
+  if (!payload || !reply) return;
+  if (button) button.disabled = true;
+  try {
+    const response = await fetch('/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: payload.question,
+        conversationId: currentConvoId,
+        clarify: false,
+        confirmed: true,
+        enrichedQuestion: payload.enrichedQuestion || payload.question,
+        clarificationAnswers: [{ question: '补充信息', answer: reply }],
+      }),
+    });
+    const data = await response.json();
+    const normalized = normalizeAskResponse(data);
+    removeClarifyMessage(clarifyId);
+    addMsgDOM('assistant', normalized.content, normalized.sql, normalized.tableData, normalized.insight, normalized.allowHtml, normalized.reportData, normalized.clarifyId);
+    saveMessage('assistant', normalized.content, normalized);
+    window._lastTableData = normalized.tableData;
+    delete window._clarifyMap?.[clarifyId];
+  } catch (_) {
+    addMsgDOM('assistant', '补充说明后执行失败，请重试。');
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+function cancelClarify(clarifyId, button) {
+  delete window._clarifyMap?.[clarifyId];
+  const bubble = button?.closest('.msg-bubble');
+  if (bubble) bubble.innerHTML = '<div class="clarify-executing">已取消，本次不会自动执行。请直接补充你的要求。</div>';
+}
+
+function showServerStatus(ok, text, sticky = false) {
+  let bar = document.getElementById('serverStatus');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'serverStatus';
+    bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;padding:8px 16px;text-align:center;font-size:13px;font-family:sans-serif;transition:all 0.3s';
+    document.body.prepend(bar);
+  }
+  bar.textContent = text;
+  bar.style.background = ok ? '#d1fae5' : '#fee2e2';
+  bar.style.color = ok ? '#065f46' : '#991b1b';
+  bar.style.opacity = '1';
+  if (!sticky) {
+    setTimeout(() => { bar.style.opacity = '0'; setTimeout(() => bar.remove(), 300); }, 3000);
+  }
+}
+
+async function checkServerHealth() {
+  try {
+    const res = await fetch('/api/health');
+    const data = await res.json();
+    const db = data?.db || {};
+    const tableCount = db.business_tables ?? 0;
+    const totalRows = db.total_rows ?? db.management_reports ?? 0;
+    showServerStatus(true, `服务已连接 · ${tableCount} 张业务表 · ${totalRows} 条数据 · ${window.location.origin}`);
+  } catch (_) {
+    showServerStatus(false, `无法连接服务，请确认访问地址为 ${window.location.origin || 'http://127.0.0.1:3003'}`, true);
+  }
+}
+
+if (window.location.protocol === 'file:') {
+  document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:sans-serif;text-align:center;background:#f8f9fb;color:#333"><div style="max-width:520px;padding:40px"><h1 style="font-size:24px;margin-bottom:16px">请通过本地服务访问</h1><p style="font-size:16px;color:#666;margin-bottom:18px">不要直接双击 demo.html，请打开：</p><a href="http://127.0.0.1:3002" style="display:inline-block;font-size:22px;font-weight:bold;color:#fff;background:#6366f1;padding:12px 28px;border-radius:10px;text-decoration:none">http://127.0.0.1:3002</a></div></div>';
+  throw new Error('stop');
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  chat = document.getElementById('chat');
+  input = document.getElementById('questionInput');
+  sendBtn = document.getElementById('sendBtn');
+  renderTemplates();
+  setupDragDrop();
+  refreshRatios();
+  refreshBudget();
+  refreshReport();
+  renderConvos();
+  const convos = getConvos();
+  if (convos.length) switchConvo(convos[0].id);
+  else newConversation();
+  await checkServerHealth();
+});
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

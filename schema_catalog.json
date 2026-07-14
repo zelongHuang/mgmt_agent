@@ -1,0 +1,4438 @@
+{
+  "database": "mgmt_finance",
+  "generatedAt": "2026-07-08T08:09:05.939Z",
+  "tables": [
+    {
+      "real": "account_balances",
+      "code": "t_ab",
+      "zh": "账户余额",
+      "role": "fact",
+      "note": "账户余额",
+      "rows": 0,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_ab_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "company_id",
+          "code": "f_t_ab_company_id",
+          "zh": "公司ID",
+          "type": "int(11)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "report_date",
+          "code": "f_t_ab_report_date",
+          "zh": "报表日期",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "period",
+          "code": "f_t_ab_period",
+          "zh": "期间",
+          "type": "varchar(10)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "year",
+          "code": "f_t_ab_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "account_code",
+          "code": "f_t_ab_account_code",
+          "zh": "accountcode",
+          "type": "varchar(50)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "account_name",
+          "code": "f_t_ab_account_name",
+          "zh": "account名称",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "parent_code",
+          "code": "f_t_ab_parent_code",
+          "zh": "parentcode",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "account_type",
+          "code": "f_t_ab_account_type",
+          "zh": "accounttype",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "opening_balance",
+          "code": "f_t_ab_opening_balance",
+          "zh": "openingbalance",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "closing_balance",
+          "code": "f_t_ab_closing_balance",
+          "zh": "closingbalance",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "period_change",
+          "code": "f_t_ab_period_change",
+          "zh": "期间change",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "ar_collection_target",
+      "code": "t_ar_tgt",
+      "zh": "应收催收目标",
+      "role": "fact",
+      "note": "应收催收目标",
+      "rows": 0,
+      "columns": [
+        {
+          "real": "target_id",
+          "code": "f_t_ar_tgt_target_id",
+          "zh": "target主键",
+          "type": "int(10) unsigned",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "period_month",
+          "code": "f_t_ar_tgt_period_month",
+          "zh": "期间month",
+          "type": "varchar(7)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "target_level",
+          "code": "f_t_ar_tgt_target_level",
+          "zh": "targetlevel",
+          "type": "enum('客户','销售','部门')",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "customer",
+          "code": "f_t_ar_tgt_customer",
+          "zh": "customer",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "department",
+          "code": "f_t_ar_tgt_department",
+          "zh": "部门",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "sales_name",
+          "code": "f_t_ar_tgt_sales_name",
+          "zh": "sales名称",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "target_amount",
+          "code": "f_t_ar_tgt_target_amount",
+          "zh": "target金额",
+          "type": "decimal(15,2)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "created_by",
+          "code": "f_t_ar_tgt_created_by",
+          "zh": "createdby",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "created_at",
+          "code": "f_t_ar_tgt_created_at",
+          "zh": "创建时间",
+          "type": "timestamp",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "updated_at",
+          "code": "f_t_ar_tgt_updated_at",
+          "zh": "更新时间",
+          "type": "timestamp",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "ar_receivable_snapshot",
+      "code": "t_ar_snap",
+      "zh": "应收快照",
+      "role": "fact",
+      "note": "应收快照",
+      "rows": 0,
+      "columns": [
+        {
+          "real": "record_id",
+          "code": "f_t_ar_snap_record_id",
+          "zh": "record主键",
+          "type": "int(10) unsigned",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "period_month",
+          "code": "f_t_ar_snap_period_month",
+          "zh": "格式: 2026-04",
+          "type": "varchar(7)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "import_batch_id",
+          "code": "f_t_ar_snap_import_batch_id",
+          "zh": "importbatch主键",
+          "type": "int(10) unsigned",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "business_key",
+          "code": "f_t_ar_snap_business_key",
+          "zh": "业务键，用于匹配",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "source_name",
+          "code": "f_t_ar_snap_source_name",
+          "zh": "数据来源",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "internal_code",
+          "code": "f_t_ar_snap_internal_code",
+          "zh": "内部编码",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "accounting_period",
+          "code": "f_t_ar_snap_accounting_period",
+          "zh": "核算期间",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "accounting_customer",
+          "code": "f_t_ar_snap_accounting_customer",
+          "zh": "核算客户",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "province",
+          "code": "f_t_ar_snap_province",
+          "zh": "省份",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "region",
+          "code": "f_t_ar_snap_region",
+          "zh": "区域",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "sales_name",
+          "code": "f_t_ar_snap_sales_name",
+          "zh": "销售姓名",
+          "type": "varchar(50)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "raw_department",
+          "code": "f_t_ar_snap_raw_department",
+          "zh": "原部门",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "case_order_no",
+          "code": "f_t_ar_snap_case_order_no",
+          "zh": "案件单号",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "case_code",
+          "code": "f_t_ar_snap_case_code",
+          "zh": "案件代码",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "case_no",
+          "code": "f_t_ar_snap_case_no",
+          "zh": "案件号",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "car_no",
+          "code": "f_t_ar_snap_car_no",
+          "zh": "车号",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "plaintiff",
+          "code": "f_t_ar_snap_plaintiff",
+          "zh": "原告/需求方",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "defendant",
+          "code": "f_t_ar_snap_defendant",
+          "zh": "被告",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "remark",
+          "code": "f_t_ar_snap_remark",
+          "zh": "备注",
+          "type": "text",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "invoice_no",
+          "code": "f_t_ar_snap_invoice_no",
+          "zh": "发票号码",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "receivable_amount",
+          "code": "f_t_ar_snap_receivable_amount",
+          "zh": "应收账款金额",
+          "type": "decimal(15,2)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "invoice_date",
+          "code": "f_t_ar_snap_invoice_date",
+          "zh": "开票日期",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "age_base_date",
+          "code": "f_t_ar_snap_age_base_date",
+          "zh": "账龄基准日期",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "age_start_date",
+          "code": "f_t_ar_snap_age_start_date",
+          "zh": "账龄起算日期",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "age_months",
+          "code": "f_t_ar_snap_age_months",
+          "zh": "账龄月数",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "age_bucket",
+          "code": "f_t_ar_snap_age_bucket",
+          "zh": "时间段",
+          "type": "enum('0-3个月','3-6个月','6-12个月','1-2年','2-3年','3-4年','4-5年','5年以上')",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "age_group",
+          "code": "f_t_ar_snap_age_group",
+          "zh": "账龄大类",
+          "type": "enum('一年以下新账','一年以上老账')",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "clean_department",
+          "code": "f_t_ar_snap_clean_department",
+          "zh": "清洗后部门",
+          "type": "varchar(100)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "invoice_status",
+          "code": "f_t_ar_snap_invoice_status",
+          "zh": "是否开票",
+          "type": "enum('已开票','未开票')",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "receivable_type",
+          "code": "f_t_ar_snap_receivable_type",
+          "zh": "应收类别",
+          "type": "enum('已预估未开票','已开票未回款')",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "record_status",
+          "code": "f_t_ar_snap_record_status",
+          "zh": "recordstatus",
+          "type": "enum('待填报','已提交','已退回','财务审核中','财务已审核','已关账')",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "contract_account_period",
+          "code": "f_t_ar_snap_contract_account_period",
+          "zh": "合同账期",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "collection_process_desc",
+          "code": "f_t_ar_snap_collection_process_desc",
+          "zh": "催款过程描述",
+          "type": "text",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "expected_collection_date",
+          "code": "f_t_ar_snap_expected_collection_date",
+          "zh": "预计回款时间",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "overdue_reason",
+          "code": "f_t_ar_snap_overdue_reason",
+          "zh": "未开票/未回款原因",
+          "type": "text",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "recovery_plan",
+          "code": "f_t_ar_snap_recovery_plan",
+          "zh": "回收方案",
+          "type": "text",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "bad_debt_proposal",
+          "code": "f_t_ar_snap_bad_debt_proposal",
+          "zh": "是否为坏账建议",
+          "type": "enum('否','是')",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "payment_status",
+          "code": "f_t_ar_snap_payment_status",
+          "zh": "paymentstatus",
+          "type": "enum('未回款','部分回款','已回款','无需回款/已核销')",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "payment_amount",
+          "code": "f_t_ar_snap_payment_amount",
+          "zh": "回款金额",
+          "type": "decimal(15,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "payment_date",
+          "code": "f_t_ar_snap_payment_date",
+          "zh": "回款日期",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "bad_debt_confirm_status",
+          "code": "f_t_ar_snap_bad_debt_confirm_status",
+          "zh": "baddebtconfirmstatus",
+          "type": "enum('未确认','已确认','已核销')",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "bad_debt_amount",
+          "code": "f_t_ar_snap_bad_debt_amount",
+          "zh": "坏账金额",
+          "type": "decimal(15,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "finance_review_opinion",
+          "code": "f_t_ar_snap_finance_review_opinion",
+          "zh": "财务审核意见",
+          "type": "text",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "created_by",
+          "code": "f_t_ar_snap_created_by",
+          "zh": "createdby",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "updated_by",
+          "code": "f_t_ar_snap_updated_by",
+          "zh": "updatedby",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "created_at",
+          "code": "f_t_ar_snap_created_at",
+          "zh": "创建时间",
+          "type": "timestamp",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "updated_at",
+          "code": "f_t_ar_snap_updated_at",
+          "zh": "更新时间",
+          "type": "timestamp",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "balance_sheets",
+      "code": "t_bs",
+      "zh": "资产负债表",
+      "role": "stmt",
+      "note": "公司级资产负债表（含总资产/净资产/资产负债率所需字段）",
+      "rows": 0,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_bs_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "company_id",
+          "code": "f_t_bs_company_id",
+          "zh": "公司ID",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "report_date",
+          "code": "f_t_bs_report_date",
+          "zh": "报表日期",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "period",
+          "code": "f_t_bs_period",
+          "zh": "期间",
+          "type": "varchar(10)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "year",
+          "code": "f_t_bs_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "total_assets",
+          "code": "f_t_bs_total_assets",
+          "zh": "总资产",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "current_assets",
+          "code": "f_t_bs_current_assets",
+          "zh": "流动资产",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "total_liabilities",
+          "code": "f_t_bs_total_liabilities",
+          "zh": "总负债",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "current_liabilities",
+          "code": "f_t_bs_current_liabilities",
+          "zh": "流动负债",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "equity",
+          "code": "f_t_bs_equity",
+          "zh": "所有者权益",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "budget_executions",
+      "code": "t_budget",
+      "zh": "预算执行",
+      "role": "fact",
+      "note": "预算执行",
+      "rows": 0,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_budget_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "department",
+          "code": "f_t_budget_department",
+          "zh": "部门",
+          "type": "varchar(100)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "year",
+          "code": "f_t_budget_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "month",
+          "code": "f_t_budget_month",
+          "zh": "month",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "category",
+          "code": "f_t_budget_category",
+          "zh": "category",
+          "type": "varchar(100)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "subcategory",
+          "code": "f_t_budget_subcategory",
+          "zh": "subcategory",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "budget_amount",
+          "code": "f_t_budget_budget_amount",
+          "zh": "budget金额",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "actual_amount",
+          "code": "f_t_budget_actual_amount",
+          "zh": "actual金额",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "variance",
+          "code": "f_t_budget_variance",
+          "zh": "variance",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "variance_rate",
+          "code": "f_t_budget_variance_rate",
+          "zh": "variancerate",
+          "type": "decimal(5,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "status",
+          "code": "f_t_budget_status",
+          "zh": "status",
+          "type": "varchar(20)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "created_at",
+          "code": "f_t_budget_created_at",
+          "zh": "创建时间",
+          "type": "timestamp",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "cash_flows",
+      "code": "t_cf",
+      "zh": "现金流量表",
+      "role": "stmt",
+      "note": "公司级现金流量表",
+      "rows": 0,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_cf_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "company_id",
+          "code": "f_t_cf_company_id",
+          "zh": "公司ID",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "report_date",
+          "code": "f_t_cf_report_date",
+          "zh": "报表日期",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "period",
+          "code": "f_t_cf_period",
+          "zh": "期间",
+          "type": "varchar(10)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "year",
+          "code": "f_t_cf_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "operating_cf",
+          "code": "f_t_cf_operating_cf",
+          "zh": "经营现金流",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "investing_cf",
+          "code": "f_t_cf_investing_cf",
+          "zh": "投资现金流",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "financing_cf",
+          "code": "f_t_cf_financing_cf",
+          "zh": "筹资现金流",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "net_cash_flow",
+          "code": "f_t_cf_net_cash_flow",
+          "zh": "净现金流",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "companies",
+      "code": "t_co",
+      "zh": "公司主表",
+      "role": "dim",
+      "note": "公司主数据（id/name/department/region）",
+      "rows": 0,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_co_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "name",
+          "code": "f_t_co_name",
+          "zh": "名称",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "department",
+          "code": "f_t_co_department",
+          "zh": "部门",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "region",
+          "code": "f_t_co_region",
+          "zh": "区域",
+          "type": "varchar(20)",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "income_statements",
+      "code": "t_is",
+      "zh": "利润表",
+      "role": "stmt",
+      "note": "公司级利润表",
+      "rows": 0,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_is_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "company_id",
+          "code": "f_t_is_company_id",
+          "zh": "公司ID",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "report_date",
+          "code": "f_t_is_report_date",
+          "zh": "报表日期",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "period",
+          "code": "f_t_is_period",
+          "zh": "期间",
+          "type": "varchar(10)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "year",
+          "code": "f_t_is_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "revenue",
+          "code": "f_t_is_revenue",
+          "zh": "收入",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost",
+          "code": "f_t_is_cost",
+          "zh": "成本",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "gross_profit",
+          "code": "f_t_is_gross_profit",
+          "zh": "毛利",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "operating_expense",
+          "code": "f_t_is_operating_expense",
+          "zh": "营业费用",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "net_profit",
+          "code": "f_t_is_net_profit",
+          "zh": "净利",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "management_reports",
+      "code": "t_mr",
+      "zh": "管理报表(旧)",
+      "role": "fact",
+      "note": "旧管理报表（可能与mgmt_*重复）",
+      "rows": 0,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_mr_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "department",
+          "code": "f_t_mr_department",
+          "zh": "部门",
+          "type": "varchar(100)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "year",
+          "code": "f_t_mr_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "month",
+          "code": "f_t_mr_month",
+          "zh": "month",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "category",
+          "code": "f_t_mr_category",
+          "zh": "category",
+          "type": "varchar(100)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "subcategory",
+          "code": "f_t_mr_subcategory",
+          "zh": "subcategory",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "client",
+          "code": "f_t_mr_client",
+          "zh": "client",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "value",
+          "code": "f_t_mr_value",
+          "zh": "value",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "unit",
+          "code": "f_t_mr_unit",
+          "zh": "unit",
+          "type": "varchar(20)",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "mgmt_bi_collection_monthly_summary",
+      "code": "t_coll",
+      "zh": "回款月度汇总",
+      "role": "agg",
+      "note": "回款月度汇总",
+      "rows": 360,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_coll_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "report_month",
+          "code": "f_t_coll_report_month",
+          "zh": "月份",
+          "type": "date",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "report_year",
+          "code": "f_t_coll_report_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "dept_name_norm",
+          "code": "f_t_coll_dept_name_norm",
+          "zh": "部门名称",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_analysis",
+          "code": "f_t_coll_dept_analysis",
+          "zh": "分析部门",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_type",
+          "code": "f_t_coll_dept_type",
+          "zh": "部门类型",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_detail_norm",
+          "code": "f_t_coll_dept_detail_norm",
+          "zh": "deptdetailnorm",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "amount",
+          "code": "f_t_coll_amount",
+          "zh": "金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "amount_year_total",
+          "code": "f_t_coll_amount_year_total",
+          "zh": "年累计金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "source_row_count",
+          "code": "f_t_coll_source_row_count",
+          "zh": "源行数",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "refresh_time",
+          "code": "f_t_coll_refresh_time",
+          "zh": "刷新时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_bi_department_kpi_monthly",
+      "code": "t_kpi",
+      "zh": "部门月度KPI",
+      "role": "agg",
+      "note": "部门级：收入/成本/费用/回款/毛利/净利/毛利率/净利率",
+      "rows": 564,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_kpi_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "report_month",
+          "code": "f_t_kpi_report_month",
+          "zh": "月份",
+          "type": "date",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "report_year",
+          "code": "f_t_kpi_report_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "dept_name_norm",
+          "code": "f_t_kpi_dept_name_norm",
+          "zh": "部门名称",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "revenue",
+          "code": "f_t_kpi_revenue",
+          "zh": "收入",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "cost",
+          "code": "f_t_kpi_cost",
+          "zh": "成本",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "expense",
+          "code": "f_t_kpi_expense",
+          "zh": "费用",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "collection_amount",
+          "code": "f_t_kpi_collection_amount",
+          "zh": "回款金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "gross_profit",
+          "code": "f_t_kpi_gross_profit",
+          "zh": "毛利",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "net_profit",
+          "code": "f_t_kpi_net_profit",
+          "zh": "净利",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "gross_margin",
+          "code": "f_t_kpi_gross_margin",
+          "zh": "毛利率",
+          "type": "decimal(20,6)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "net_margin",
+          "code": "f_t_kpi_net_margin",
+          "zh": "净利率",
+          "type": "decimal(20,6)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "input_output_ratio",
+          "code": "f_t_kpi_input_output_ratio",
+          "zh": "投入产出比",
+          "type": "decimal(20,6)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "refresh_time",
+          "code": "f_t_kpi_refresh_time",
+          "zh": "刷新时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_bi_financial_overview",
+      "code": "t_fin_ov",
+      "zh": "财务总览BI",
+      "role": "agg",
+      "note": "财务总览",
+      "rows": 20247,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_fin_ov_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "report_granularity",
+          "code": "f_t_fin_ov_report_granularity",
+          "zh": "报表粒度",
+          "type": "varchar(16)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "report_date",
+          "code": "f_t_fin_ov_report_date",
+          "zh": "报表日期",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "report_month",
+          "code": "f_t_fin_ov_report_month",
+          "zh": "月份",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "report_year",
+          "code": "f_t_fin_ov_report_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "company_short_name",
+          "code": "f_t_fin_ov_company_short_name",
+          "zh": "公司简称",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "company_full_name",
+          "code": "f_t_fin_ov_company_full_name",
+          "zh": "公司全称",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "statement_scope",
+          "code": "f_t_fin_ov_statement_scope",
+          "zh": "报表范围",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "statement_type",
+          "code": "f_t_fin_ov_statement_type",
+          "zh": "报表类型",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "account_item",
+          "code": "f_t_fin_ov_account_item",
+          "zh": "科目项",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "metric_type",
+          "code": "f_t_fin_ov_metric_type",
+          "zh": "指标类型",
+          "type": "varchar(64)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "metric_kind",
+          "code": "f_t_fin_ov_metric_kind",
+          "zh": "指标类型",
+          "type": "varchar(32)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "amount",
+          "code": "f_t_fin_ov_amount",
+          "zh": "金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "source_row_count",
+          "code": "f_t_fin_ov_source_row_count",
+          "zh": "源行数",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "refresh_time",
+          "code": "f_t_fin_ov_refresh_time",
+          "zh": "刷新时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_bi_headcount_data",
+      "code": "t_hc",
+      "zh": "人力编制数据",
+      "role": "fact",
+      "note": "人力编制",
+      "rows": 1706,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_hc_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "month",
+          "code": "f_t_hc_month",
+          "zh": "month",
+          "type": "varchar(20)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "emp_no",
+          "code": "f_t_hc_emp_no",
+          "zh": "empno",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "emp_name",
+          "code": "f_t_hc_emp_name",
+          "zh": "emp名称",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "personnel_status",
+          "code": "f_t_hc_personnel_status",
+          "zh": "personnelstatus",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "office_location",
+          "code": "f_t_hc_office_location",
+          "zh": "officelocation",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "belong_company",
+          "code": "f_t_hc_belong_company",
+          "zh": "belongcompany",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "position_name",
+          "code": "f_t_hc_position_name",
+          "zh": "position名称",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l1",
+          "code": "f_t_hc_dept_l1",
+          "zh": "deptl1",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l2",
+          "code": "f_t_hc_dept_l2",
+          "zh": "deptl2",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l3",
+          "code": "f_t_hc_dept_l3",
+          "zh": "deptl3",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l4",
+          "code": "f_t_hc_dept_l4",
+          "zh": "deptl4",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "hire_date",
+          "code": "f_t_hc_hire_date",
+          "zh": "hiredate",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "last_work_date",
+          "code": "f_t_hc_last_work_date",
+          "zh": "lastworkdate",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level_code",
+          "code": "f_t_hc_level_code",
+          "zh": "levelcode",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "staff_category",
+          "code": "f_t_hc_staff_category",
+          "zh": "staffcategory",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "formal_trial",
+          "code": "f_t_hc_formal_trial",
+          "zh": "formaltrial",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_company",
+          "code": "f_t_hc_cost_company",
+          "zh": "成本company",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_merged",
+          "code": "f_t_hc_cost_dept_merged",
+          "zh": "成本deptmerged",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l1",
+          "code": "f_t_hc_cost_dept_l1",
+          "zh": "成本deptl1",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l2",
+          "code": "f_t_hc_cost_dept_l2",
+          "zh": "成本deptl2",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l3",
+          "code": "f_t_hc_cost_dept_l3",
+          "zh": "成本deptl3",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l4",
+          "code": "f_t_hc_cost_dept_l4",
+          "zh": "成本deptl4",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l5",
+          "code": "f_t_hc_cost_dept_l5",
+          "zh": "成本deptl5",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_project",
+          "code": "f_t_hc_cost_dept_project",
+          "zh": "成本deptproject",
+          "type": "varchar(500)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "coefficient",
+          "code": "f_t_hc_coefficient",
+          "zh": "coefficient",
+          "type": "decimal(10,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "personnel_category",
+          "code": "f_t_hc_personnel_category",
+          "zh": "personnelcategory",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "company",
+          "code": "f_t_hc_company",
+          "zh": "company",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "department_project",
+          "code": "f_t_hc_department_project",
+          "zh": "部门project",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "created_at",
+          "code": "f_t_hc_created_at",
+          "zh": "创建时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "mgmt_bi_headcount_data_copy1",
+      "code": "t_hc_c1",
+      "zh": "人力编制数据副本",
+      "role": "fact",
+      "note": "人力编制数据副本（与t_hc重复）",
+      "rows": 1706,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_hc_c1_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "month",
+          "code": "f_t_hc_c1_month",
+          "zh": "month",
+          "type": "varchar(20)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "emp_no",
+          "code": "f_t_hc_c1_emp_no",
+          "zh": "empno",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "emp_name",
+          "code": "f_t_hc_c1_emp_name",
+          "zh": "emp名称",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "personnel_status",
+          "code": "f_t_hc_c1_personnel_status",
+          "zh": "personnelstatus",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "office_location",
+          "code": "f_t_hc_c1_office_location",
+          "zh": "officelocation",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "belong_company",
+          "code": "f_t_hc_c1_belong_company",
+          "zh": "belongcompany",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "position_name",
+          "code": "f_t_hc_c1_position_name",
+          "zh": "position名称",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l1",
+          "code": "f_t_hc_c1_dept_l1",
+          "zh": "deptl1",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l2",
+          "code": "f_t_hc_c1_dept_l2",
+          "zh": "deptl2",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l3",
+          "code": "f_t_hc_c1_dept_l3",
+          "zh": "deptl3",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l4",
+          "code": "f_t_hc_c1_dept_l4",
+          "zh": "deptl4",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "hire_date",
+          "code": "f_t_hc_c1_hire_date",
+          "zh": "hiredate",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "last_work_date",
+          "code": "f_t_hc_c1_last_work_date",
+          "zh": "lastworkdate",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level_code",
+          "code": "f_t_hc_c1_level_code",
+          "zh": "levelcode",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "staff_category",
+          "code": "f_t_hc_c1_staff_category",
+          "zh": "staffcategory",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "formal_trial",
+          "code": "f_t_hc_c1_formal_trial",
+          "zh": "formaltrial",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_company",
+          "code": "f_t_hc_c1_cost_company",
+          "zh": "成本company",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_merged",
+          "code": "f_t_hc_c1_cost_dept_merged",
+          "zh": "成本deptmerged",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l1",
+          "code": "f_t_hc_c1_cost_dept_l1",
+          "zh": "成本deptl1",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l2",
+          "code": "f_t_hc_c1_cost_dept_l2",
+          "zh": "成本deptl2",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l3",
+          "code": "f_t_hc_c1_cost_dept_l3",
+          "zh": "成本deptl3",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l4",
+          "code": "f_t_hc_c1_cost_dept_l4",
+          "zh": "成本deptl4",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l5",
+          "code": "f_t_hc_c1_cost_dept_l5",
+          "zh": "成本deptl5",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_project",
+          "code": "f_t_hc_c1_cost_dept_project",
+          "zh": "成本deptproject",
+          "type": "varchar(500)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "coefficient",
+          "code": "f_t_hc_c1_coefficient",
+          "zh": "coefficient",
+          "type": "decimal(10,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "personnel_category",
+          "code": "f_t_hc_c1_personnel_category",
+          "zh": "personnelcategory",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "company",
+          "code": "f_t_hc_c1_company",
+          "zh": "company",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "department_project",
+          "code": "f_t_hc_c1_department_project",
+          "zh": "部门project",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "created_at",
+          "code": "f_t_hc_c1_created_at",
+          "zh": "创建时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "mgmt_bi_management_monthly_summary",
+      "code": "t_bi_sum",
+      "zh": "管理报表BI汇总",
+      "role": "agg",
+      "note": "与t_fact同源的汇总表（含客户/部门/科目/金额）",
+      "rows": 29271,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_bi_sum_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "report_month",
+          "code": "f_t_bi_sum_report_month",
+          "zh": "月份",
+          "type": "date",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "report_year",
+          "code": "f_t_bi_sum_report_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "dept_name_norm",
+          "code": "f_t_bi_sum_dept_name_norm",
+          "zh": "部门名称",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_analysis",
+          "code": "f_t_bi_sum_dept_analysis",
+          "zh": "分析部门",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_type",
+          "code": "f_t_bi_sum_dept_type",
+          "zh": "部门类型",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "customer_name_norm",
+          "code": "f_t_bi_sum_customer_name_norm",
+          "zh": "客户名称",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level1_subject",
+          "code": "f_t_bi_sum_level1_subject",
+          "zh": "一级科目",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level2_subject",
+          "code": "f_t_bi_sum_level2_subject",
+          "zh": "二级科目",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "metric_kind",
+          "code": "f_t_bi_sum_metric_kind",
+          "zh": "指标类型",
+          "type": "varchar(32)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "is_summary_row",
+          "code": "f_t_bi_sum_is_summary_row",
+          "zh": "是否汇总行",
+          "type": "tinyint(1)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "amount",
+          "code": "f_t_bi_sum_amount",
+          "zh": "金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "amount_year_total",
+          "code": "f_t_bi_sum_amount_year_total",
+          "zh": "年累计金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "source_row_count",
+          "code": "f_t_bi_sum_source_row_count",
+          "zh": "源行数",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "refresh_time",
+          "code": "f_t_bi_sum_refresh_time",
+          "zh": "刷新时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_bi_management_subject_mapped",
+      "code": "t_subj_mp",
+      "zh": "管理科目映射",
+      "role": "agg",
+      "note": "管理科目映射",
+      "rows": 7673,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_subj_mp_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "report_month",
+          "code": "f_t_subj_mp_report_month",
+          "zh": "月份",
+          "type": "date",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "report_year",
+          "code": "f_t_subj_mp_report_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "dept_name_norm",
+          "code": "f_t_subj_mp_dept_name_norm",
+          "zh": "部门名称",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "dept_analysis",
+          "code": "f_t_subj_mp_dept_analysis",
+          "zh": "分析部门",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_type",
+          "code": "f_t_subj_mp_dept_type",
+          "zh": "部门类型",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level1_subject",
+          "code": "f_t_subj_mp_level1_subject",
+          "zh": "一级科目",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "metric_group",
+          "code": "f_t_subj_mp_metric_group",
+          "zh": "指标组",
+          "type": "varchar(64)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "metric_name",
+          "code": "f_t_subj_mp_metric_name",
+          "zh": "指标名",
+          "type": "varchar(64)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "amount",
+          "code": "f_t_subj_mp_amount",
+          "zh": "金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "amount_year_total",
+          "code": "f_t_subj_mp_amount_year_total",
+          "zh": "年累计金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "source_row_count",
+          "code": "f_t_subj_mp_source_row_count",
+          "zh": "源行数",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "refresh_time",
+          "code": "f_t_subj_mp_refresh_time",
+          "zh": "刷新时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_bi_personnel_v20260421",
+      "code": "t_person",
+      "zh": "人员信息",
+      "role": "fact",
+      "note": "人员信息",
+      "rows": 25198,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_person_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "month",
+          "code": "f_t_person_month",
+          "zh": "month",
+          "type": "varchar(20)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "emp_no",
+          "code": "f_t_person_emp_no",
+          "zh": "empno",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "emp_name",
+          "code": "f_t_person_emp_name",
+          "zh": "emp名称",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "labor_fee_company",
+          "code": "f_t_person_labor_fee_company",
+          "zh": "laborfeecompany",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "salary_social_company",
+          "code": "f_t_person_salary_social_company",
+          "zh": "salarysocialcompany",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "labor_relation_belong",
+          "code": "f_t_person_labor_relation_belong",
+          "zh": "laborrelationbelong",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "biz_center",
+          "code": "f_t_person_biz_center",
+          "zh": "bizcenter",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_region",
+          "code": "f_t_person_cost_region",
+          "zh": "成本区域",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l1",
+          "code": "f_t_person_cost_dept_l1",
+          "zh": "成本deptl1",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l2",
+          "code": "f_t_person_cost_dept_l2",
+          "zh": "成本deptl2",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l3",
+          "code": "f_t_person_cost_dept_l3",
+          "zh": "成本deptl3",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l4",
+          "code": "f_t_person_cost_dept_l4",
+          "zh": "成本deptl4",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l5",
+          "code": "f_t_person_cost_dept_l5",
+          "zh": "成本deptl5",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_merged",
+          "code": "f_t_person_cost_dept_merged",
+          "zh": "成本deptmerged",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "category",
+          "code": "f_t_person_category",
+          "zh": "category",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "category_adjusted",
+          "code": "f_t_person_category_adjusted",
+          "zh": "categoryadjusted",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "actual_cost_dept",
+          "code": "f_t_person_actual_cost_dept",
+          "zh": "actual成本dept",
+          "type": "varchar(500)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "actual_cost_dept_adjusted",
+          "code": "f_t_person_actual_cost_dept_adjusted",
+          "zh": "actual成本deptadjusted",
+          "type": "varchar(500)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "employment_type",
+          "code": "f_t_person_employment_type",
+          "zh": "employmenttype",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "coefficient",
+          "code": "f_t_person_coefficient",
+          "zh": "coefficient",
+          "type": "decimal(10,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "last_work_date",
+          "code": "f_t_person_last_work_date",
+          "zh": "lastworkdate",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "remark",
+          "code": "f_t_person_remark",
+          "zh": "备注",
+          "type": "varchar(500)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "analysis_dept",
+          "code": "f_t_person_analysis_dept",
+          "zh": "analysisdept",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "company_name_analysis",
+          "code": "f_t_person_company_name_analysis",
+          "zh": "company名称analysis",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "created_at",
+          "code": "f_t_person_created_at",
+          "zh": "创建时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "mgmt_bi_quarterly_analysis",
+      "code": "t_q",
+      "zh": "季度分析",
+      "role": "agg",
+      "note": "季度分析（空表）",
+      "rows": 0,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_q_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "report_year",
+          "code": "f_t_q_report_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "quarter_num",
+          "code": "f_t_q_quarter_num",
+          "zh": "季",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "year_quarter",
+          "code": "f_t_q_year_quarter",
+          "zh": "年季",
+          "type": "varchar(7)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "dept_name_norm",
+          "code": "f_t_q_dept_name_norm",
+          "zh": "部门名称",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "revenue",
+          "code": "f_t_q_revenue",
+          "zh": "收入",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "cost",
+          "code": "f_t_q_cost",
+          "zh": "成本",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "expense",
+          "code": "f_t_q_expense",
+          "zh": "费用",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "collection_amount",
+          "code": "f_t_q_collection_amount",
+          "zh": "回款金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "gross_profit",
+          "code": "f_t_q_gross_profit",
+          "zh": "毛利",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "gross_margin",
+          "code": "f_t_q_gross_margin",
+          "zh": "毛利率",
+          "type": "decimal(20,6)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "refresh_time",
+          "code": "f_t_q_refresh_time",
+          "zh": "刷新时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_bi_subject_summary_clean",
+      "code": "t_subj_cl",
+      "zh": "科目汇总(清洗)",
+      "role": "agg",
+      "note": "科目汇总清洗",
+      "rows": 7551,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_subj_cl_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "report_month",
+          "code": "f_t_subj_cl_report_month",
+          "zh": "月份",
+          "type": "date",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "report_year",
+          "code": "f_t_subj_cl_report_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "dept_name_norm",
+          "code": "f_t_subj_cl_dept_name_norm",
+          "zh": "部门名称",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "dept_analysis",
+          "code": "f_t_subj_cl_dept_analysis",
+          "zh": "分析部门",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_type",
+          "code": "f_t_subj_cl_dept_type",
+          "zh": "部门类型",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level1_subject",
+          "code": "f_t_subj_cl_level1_subject",
+          "zh": "一级科目",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "amount",
+          "code": "f_t_subj_cl_amount",
+          "zh": "金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "amount_year_total",
+          "code": "f_t_subj_cl_amount_year_total",
+          "zh": "年累计金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "source_row_count",
+          "code": "f_t_subj_cl_source_row_count",
+          "zh": "源行数",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "refresh_time",
+          "code": "f_t_subj_cl_refresh_time",
+          "zh": "刷新时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_bi_yoy_mom_analysis",
+      "code": "t_yoy",
+      "zh": "同比环比分析",
+      "role": "agg",
+      "note": "同比环比分析（空表）",
+      "rows": 0,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_yoy_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "metric_name",
+          "code": "f_t_yoy_metric_name",
+          "zh": "指标名",
+          "type": "varchar(64)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "report_month",
+          "code": "f_t_yoy_report_month",
+          "zh": "月份",
+          "type": "date",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "report_year",
+          "code": "f_t_yoy_report_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "dept_name_norm",
+          "code": "f_t_yoy_dept_name_norm",
+          "zh": "部门名称",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "current_value",
+          "code": "f_t_yoy_current_value",
+          "zh": "currentvalue",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "previous_month_value",
+          "code": "f_t_yoy_previous_month_value",
+          "zh": "previousmonthvalue",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "same_month_last_year_value",
+          "code": "f_t_yoy_same_month_last_year_value",
+          "zh": "samemonthlast年份value",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "mom_rate",
+          "code": "f_t_yoy_mom_rate",
+          "zh": "momrate",
+          "type": "decimal(20,6)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "yoy_rate",
+          "code": "f_t_yoy_yoy_rate",
+          "zh": "yoyrate",
+          "type": "decimal(20,6)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "refresh_time",
+          "code": "f_t_yoy_refresh_time",
+          "zh": "刷新时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_dim_date",
+      "code": "t_ddate",
+      "zh": "日期维度",
+      "role": "dim",
+      "note": "日期维：year_month等，用于按年/季/月归属",
+      "rows": 4018,
+      "columns": [
+        {
+          "real": "date_key",
+          "code": "f_t_ddate_date_key",
+          "zh": "日期键",
+          "type": "date",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "year_num",
+          "code": "f_t_ddate_year_num",
+          "zh": "年",
+          "type": "int(11)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "quarter_num",
+          "code": "f_t_ddate_quarter_num",
+          "zh": "季",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "month_num",
+          "code": "f_t_ddate_month_num",
+          "zh": "月",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "day_num",
+          "code": "f_t_ddate_day_num",
+          "zh": "日",
+          "type": "int(11)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "year_month",
+          "code": "f_t_ddate_year_month",
+          "zh": "年月",
+          "type": "varchar(7)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "year_quarter",
+          "code": "f_t_ddate_year_quarter",
+          "zh": "年季",
+          "type": "varchar(7)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "month_name_cn",
+          "code": "f_t_ddate_month_name_cn",
+          "zh": "月份中文",
+          "type": "varchar(16)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "quarter_name_cn",
+          "code": "f_t_ddate_quarter_name_cn",
+          "zh": "季度中文",
+          "type": "varchar(16)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "is_month_start",
+          "code": "f_t_ddate_is_month_start",
+          "zh": "是否月初",
+          "type": "tinyint(1)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "is_year_start",
+          "code": "f_t_ddate_is_year_start",
+          "zh": "是否年初",
+          "type": "tinyint(1)",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_dim_subject_mapping",
+      "code": "t_dsubj",
+      "zh": "科目映射维表",
+      "role": "dim",
+      "note": "科目归一化映射（8行）",
+      "rows": 8,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_dsubj_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "subject_level",
+          "code": "f_t_dsubj_subject_level",
+          "zh": "科目层级",
+          "type": "varchar(32)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "source_system",
+          "code": "f_t_dsubj_source_system",
+          "zh": "来源系统",
+          "type": "varchar(64)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "subject_name_norm",
+          "code": "f_t_dsubj_subject_name_norm",
+          "zh": "归一科目名",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "metric_group",
+          "code": "f_t_dsubj_metric_group",
+          "zh": "指标组",
+          "type": "varchar(64)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "metric_name",
+          "code": "f_t_dsubj_metric_name",
+          "zh": "指标名",
+          "type": "varchar(64)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "is_active",
+          "code": "f_t_dsubj_is_active",
+          "zh": "是否启用",
+          "type": "tinyint(1)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "remark",
+          "code": "f_t_dsubj_remark",
+          "zh": "备注",
+          "type": "varchar(500)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "created_at",
+          "code": "f_t_dsubj_created_at",
+          "zh": "创建时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "updated_at",
+          "code": "f_t_dsubj_updated_at",
+          "zh": "更新时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_dwd_accounts_receivable_detail",
+      "code": "t_ar",
+      "zh": "应收账款明细",
+      "role": "fact",
+      "note": "客户/案件/部门/月份的应收金额（DWD层，65万行）",
+      "rows": 651272,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_ar_id",
+          "zh": "自增主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "snapshot_month",
+          "code": "f_t_ar_snapshot_month",
+          "zh": "快照年月",
+          "type": "date",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "data_source",
+          "code": "f_t_ar_data_source",
+          "zh": "数据来源",
+          "type": "varchar(100)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "internal_code",
+          "code": "f_t_ar_internal_code",
+          "zh": "内部编码",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "accounting_period",
+          "code": "f_t_ar_accounting_period",
+          "zh": "核算期间",
+          "type": "date",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "customer_name",
+          "code": "f_t_ar_customer_name",
+          "zh": "核算客户",
+          "type": "varchar(500)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "province",
+          "code": "f_t_ar_province",
+          "zh": "省份",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "region",
+          "code": "f_t_ar_region",
+          "zh": "区域",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "sales_person",
+          "code": "f_t_ar_sales_person",
+          "zh": "销售",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "original_department",
+          "code": "f_t_ar_original_department",
+          "zh": "原部门",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "case_number",
+          "code": "f_t_ar_case_number",
+          "zh": "案件单号",
+          "type": "text",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "case_code",
+          "code": "f_t_ar_case_code",
+          "zh": "案件代码",
+          "type": "text",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "case_or_debtor",
+          "code": "f_t_ar_case_or_debtor",
+          "zh": "案件号/被追偿人",
+          "type": "text",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "vehicle_number",
+          "code": "f_t_ar_vehicle_number",
+          "zh": "车号",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "plaintiff",
+          "code": "f_t_ar_plaintiff",
+          "zh": "原告/需求方",
+          "type": "varchar(500)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "defendant",
+          "code": "f_t_ar_defendant",
+          "zh": "被告",
+          "type": "varchar(500)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "remark",
+          "code": "f_t_ar_remark",
+          "zh": "备注（合并两个备注列）",
+          "type": "text",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "invoice_number",
+          "code": "f_t_ar_invoice_number",
+          "zh": "发票号码",
+          "type": "text",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "receivable_amount",
+          "code": "f_t_ar_receivable_amount",
+          "zh": "应收账款",
+          "type": "decimal(18,2)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "invoice_date",
+          "code": "f_t_ar_invoice_date",
+          "zh": "开票日期",
+          "type": "date",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "revenue_entity",
+          "code": "f_t_ar_revenue_entity",
+          "zh": "收入主体",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "department",
+          "code": "f_t_ar_department",
+          "zh": "部门",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "created_at",
+          "code": "f_t_ar_created_at",
+          "zh": "导入时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_dwd_channel_business_annual",
+      "code": "t_chan_a",
+      "zh": "渠道业务年度",
+      "role": "fact",
+      "note": "渠道业务年度",
+      "rows": 1013,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_chan_a_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "dept_name_norm",
+          "code": "f_t_chan_a_dept_name_norm",
+          "zh": "部门名称",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "data_source",
+          "code": "f_t_chan_a_data_source",
+          "zh": "数据来源",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "currency_unit",
+          "code": "f_t_chan_a_currency_unit",
+          "zh": "币种单位",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_type",
+          "code": "f_t_chan_a_dept_type",
+          "zh": "部门类型",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_analysis",
+          "code": "f_t_chan_a_dept_analysis",
+          "zh": "分析部门",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "report_year",
+          "code": "f_t_chan_a_report_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "business_type",
+          "code": "f_t_chan_a_business_type",
+          "zh": "businesstype",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "business_detail",
+          "code": "f_t_chan_a_business_detail",
+          "zh": "businessdetail",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level1_subject",
+          "code": "f_t_chan_a_level1_subject",
+          "zh": "一级科目",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level2_subject",
+          "code": "f_t_chan_a_level2_subject",
+          "zh": "二级科目",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "metric_kind",
+          "code": "f_t_chan_a_metric_kind",
+          "zh": "指标类型",
+          "type": "varchar(32)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "amount",
+          "code": "f_t_chan_a_amount",
+          "zh": "金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "mgmt_dwd_channel_business_monthly",
+      "code": "t_chan_m",
+      "zh": "渠道业务月度",
+      "role": "fact",
+      "note": "渠道业务月度",
+      "rows": 1056,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_chan_m_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "dept_name_norm",
+          "code": "f_t_chan_m_dept_name_norm",
+          "zh": "部门名称",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "data_source",
+          "code": "f_t_chan_m_data_source",
+          "zh": "数据来源",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "currency_unit",
+          "code": "f_t_chan_m_currency_unit",
+          "zh": "币种单位",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_type",
+          "code": "f_t_chan_m_dept_type",
+          "zh": "部门类型",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_analysis",
+          "code": "f_t_chan_m_dept_analysis",
+          "zh": "分析部门",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level1_subject",
+          "code": "f_t_chan_m_level1_subject",
+          "zh": "一级科目",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level2_subject",
+          "code": "f_t_chan_m_level2_subject",
+          "zh": "二级科目",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "report_month",
+          "code": "f_t_chan_m_report_month",
+          "zh": "月份",
+          "type": "date",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "source_year",
+          "code": "f_t_chan_m_source_year",
+          "zh": "所属年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "metric_kind",
+          "code": "f_t_chan_m_metric_kind",
+          "zh": "指标类型",
+          "type": "varchar(32)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "amount",
+          "code": "f_t_chan_m_amount",
+          "zh": "金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "amount_year_total",
+          "code": "f_t_chan_m_amount_year_total",
+          "zh": "年累计金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "mgmt_dwd_collection_monthly",
+      "code": "t_coll_d",
+      "zh": "回款月度明细",
+      "role": "fact",
+      "note": "回款月度明细",
+      "rows": 360,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_coll_d_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "dept_name_norm",
+          "code": "f_t_coll_d_dept_name_norm",
+          "zh": "部门名称",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "data_source",
+          "code": "f_t_coll_d_data_source",
+          "zh": "数据来源",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "currency_unit",
+          "code": "f_t_coll_d_currency_unit",
+          "zh": "币种单位",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_type",
+          "code": "f_t_coll_d_dept_type",
+          "zh": "部门类型",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_analysis",
+          "code": "f_t_coll_d_dept_analysis",
+          "zh": "分析部门",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_detail_norm",
+          "code": "f_t_coll_d_dept_detail_norm",
+          "zh": "deptdetailnorm",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "report_month",
+          "code": "f_t_coll_d_report_month",
+          "zh": "月份",
+          "type": "date",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "source_year",
+          "code": "f_t_coll_d_source_year",
+          "zh": "所属年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "metric_kind",
+          "code": "f_t_coll_d_metric_kind",
+          "zh": "指标类型",
+          "type": "varchar(32)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "amount",
+          "code": "f_t_coll_d_amount",
+          "zh": "金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "amount_year_total",
+          "code": "f_t_coll_d_amount_year_total",
+          "zh": "年累计金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "is_summary_row",
+          "code": "f_t_coll_d_is_summary_row",
+          "zh": "是否汇总行",
+          "type": "tinyint(1)",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_dwd_financial_statement",
+      "code": "t_fs",
+      "zh": "财务报表明细",
+      "role": "fact",
+      "note": "公司级：报表类型×科目×金额",
+      "rows": 20501,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_fs_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "report_granularity",
+          "code": "f_t_fs_report_granularity",
+          "zh": "报表粒度",
+          "type": "varchar(16)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "company_short_name",
+          "code": "f_t_fs_company_short_name",
+          "zh": "公司简称",
+          "type": "varchar(100)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "company_full_name",
+          "code": "f_t_fs_company_full_name",
+          "zh": "公司全称",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "report_date",
+          "code": "f_t_fs_report_date",
+          "zh": "报表日期",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "report_year",
+          "code": "f_t_fs_report_year",
+          "zh": "年份",
+          "type": "int(11)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "report_month",
+          "code": "f_t_fs_report_month",
+          "zh": "月份",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "currency_unit",
+          "code": "f_t_fs_currency_unit",
+          "zh": "币种单位",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "statement_scope",
+          "code": "f_t_fs_statement_scope",
+          "zh": "报表范围",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "statement_type",
+          "code": "f_t_fs_statement_type",
+          "zh": "报表类型",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "account_item",
+          "code": "f_t_fs_account_item",
+          "zh": "科目项",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "metric_type",
+          "code": "f_t_fs_metric_type",
+          "zh": "指标类型",
+          "type": "varchar(64)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "metric_kind",
+          "code": "f_t_fs_metric_kind",
+          "zh": "指标类型",
+          "type": "varchar(32)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "amount",
+          "code": "f_t_fs_amount",
+          "zh": "金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "mgmt_dwd_headcount_data",
+      "code": "t_hc_d",
+      "zh": "人力编制明细",
+      "role": "fact",
+      "note": "人力编制明细",
+      "rows": 1706,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_hc_d_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "month",
+          "code": "f_t_hc_d_month",
+          "zh": "month",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "emp_no",
+          "code": "f_t_hc_d_emp_no",
+          "zh": "empno",
+          "type": "varchar(200)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "emp_name",
+          "code": "f_t_hc_d_emp_name",
+          "zh": "emp名称",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "personnel_status",
+          "code": "f_t_hc_d_personnel_status",
+          "zh": "personnelstatus",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "office_location",
+          "code": "f_t_hc_d_office_location",
+          "zh": "officelocation",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "belong_company",
+          "code": "f_t_hc_d_belong_company",
+          "zh": "belongcompany",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "position_name",
+          "code": "f_t_hc_d_position_name",
+          "zh": "position名称",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l1",
+          "code": "f_t_hc_d_dept_l1",
+          "zh": "deptl1",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l2",
+          "code": "f_t_hc_d_dept_l2",
+          "zh": "deptl2",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l3",
+          "code": "f_t_hc_d_dept_l3",
+          "zh": "deptl3",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_l4",
+          "code": "f_t_hc_d_dept_l4",
+          "zh": "deptl4",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "hire_date",
+          "code": "f_t_hc_d_hire_date",
+          "zh": "hiredate",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "last_work_date",
+          "code": "f_t_hc_d_last_work_date",
+          "zh": "lastworkdate",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level_code",
+          "code": "f_t_hc_d_level_code",
+          "zh": "levelcode",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "staff_category",
+          "code": "f_t_hc_d_staff_category",
+          "zh": "staffcategory",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "formal_trial",
+          "code": "f_t_hc_d_formal_trial",
+          "zh": "formaltrial",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_company",
+          "code": "f_t_hc_d_cost_company",
+          "zh": "成本company",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_merged",
+          "code": "f_t_hc_d_cost_dept_merged",
+          "zh": "成本deptmerged",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l1",
+          "code": "f_t_hc_d_cost_dept_l1",
+          "zh": "成本deptl1",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l2",
+          "code": "f_t_hc_d_cost_dept_l2",
+          "zh": "成本deptl2",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l3",
+          "code": "f_t_hc_d_cost_dept_l3",
+          "zh": "成本deptl3",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l4",
+          "code": "f_t_hc_d_cost_dept_l4",
+          "zh": "成本deptl4",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l5",
+          "code": "f_t_hc_d_cost_dept_l5",
+          "zh": "成本deptl5",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_project",
+          "code": "f_t_hc_d_cost_dept_project",
+          "zh": "成本deptproject",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "coefficient",
+          "code": "f_t_hc_d_coefficient",
+          "zh": "coefficient",
+          "type": "decimal(10,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "personnel_category",
+          "code": "f_t_hc_d_personnel_category",
+          "zh": "personnelcategory",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "company",
+          "code": "f_t_hc_d_company",
+          "zh": "company",
+          "type": "varchar(200)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "department_project",
+          "code": "f_t_hc_d_department_project",
+          "zh": "部门project",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "created_at",
+          "code": "f_t_hc_d_created_at",
+          "zh": "创建时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "mgmt_dwd_management_report_monthly",
+      "code": "t_fact",
+      "zh": "管理报表明细",
+      "role": "fact",
+      "note": "核心表：部门×客户×科目×月份×金额，每条=某部门某月某科目数值",
+      "rows": 27775,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_fact_id",
+          "zh": "主键",
+          "type": "bigint(20)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "dept_name_norm",
+          "code": "f_t_fact_dept_name_norm",
+          "zh": "部门名称",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "data_source",
+          "code": "f_t_fact_data_source",
+          "zh": "数据来源",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "currency_unit",
+          "code": "f_t_fact_currency_unit",
+          "zh": "币种单位",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_type",
+          "code": "f_t_fact_dept_type",
+          "zh": "部门类型",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "dept_analysis",
+          "code": "f_t_fact_dept_analysis",
+          "zh": "分析部门",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "level1_subject",
+          "code": "f_t_fact_level1_subject",
+          "zh": "一级科目",
+          "type": "varchar(255)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "level2_subject",
+          "code": "f_t_fact_level2_subject",
+          "zh": "二级科目",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "customer_name_norm",
+          "code": "f_t_fact_customer_name_norm",
+          "zh": "客户名称",
+          "type": "varchar(255)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "report_month",
+          "code": "f_t_fact_report_month",
+          "zh": "月份",
+          "type": "date",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "source_year",
+          "code": "f_t_fact_source_year",
+          "zh": "所属年份",
+          "type": "int(11)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "metric_kind",
+          "code": "f_t_fact_metric_kind",
+          "zh": "指标类型",
+          "type": "varchar(32)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "amount",
+          "code": "f_t_fact_amount",
+          "zh": "金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "amount_year_total",
+          "code": "f_t_fact_amount_year_total",
+          "zh": "年累计金额",
+          "type": "decimal(20,4)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "is_summary_row",
+          "code": "f_t_fact_is_summary_row",
+          "zh": "是否汇总行",
+          "type": "tinyint(1)",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "real": "mgmt_dwd_personnel_info_v20260421",
+      "code": "t_person_d",
+      "zh": "人员信息明细",
+      "role": "fact",
+      "note": "人员信息明细",
+      "rows": 31372,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_person_d_id",
+          "zh": "主键",
+          "type": "int(11)",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "month",
+          "code": "f_t_person_d_month",
+          "zh": "month",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "emp_no",
+          "code": "f_t_person_d_emp_no",
+          "zh": "empno",
+          "type": "varchar(200)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "emp_name",
+          "code": "f_t_person_d_emp_name",
+          "zh": "emp名称",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "labor_fee_company",
+          "code": "f_t_person_d_labor_fee_company",
+          "zh": "laborfeecompany",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "salary_social_company",
+          "code": "f_t_person_d_salary_social_company",
+          "zh": "salarysocialcompany",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "labor_relation_belong",
+          "code": "f_t_person_d_labor_relation_belong",
+          "zh": "laborrelationbelong",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "biz_center",
+          "code": "f_t_person_d_biz_center",
+          "zh": "bizcenter",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_region",
+          "code": "f_t_person_d_cost_region",
+          "zh": "成本区域",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l1",
+          "code": "f_t_person_d_cost_dept_l1",
+          "zh": "成本deptl1",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l2",
+          "code": "f_t_person_d_cost_dept_l2",
+          "zh": "成本deptl2",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l3",
+          "code": "f_t_person_d_cost_dept_l3",
+          "zh": "成本deptl3",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l4",
+          "code": "f_t_person_d_cost_dept_l4",
+          "zh": "成本deptl4",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_l5",
+          "code": "f_t_person_d_cost_dept_l5",
+          "zh": "成本deptl5",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "cost_dept_merged",
+          "code": "f_t_person_d_cost_dept_merged",
+          "zh": "成本deptmerged",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "category",
+          "code": "f_t_person_d_category",
+          "zh": "category",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "category_adjusted",
+          "code": "f_t_person_d_category_adjusted",
+          "zh": "categoryadjusted",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "actual_cost_dept",
+          "code": "f_t_person_d_actual_cost_dept",
+          "zh": "actual成本dept",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "actual_cost_dept_adjusted",
+          "code": "f_t_person_d_actual_cost_dept_adjusted",
+          "zh": "actual成本deptadjusted",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "employment_type",
+          "code": "f_t_person_d_employment_type",
+          "zh": "employmenttype",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "coefficient",
+          "code": "f_t_person_d_coefficient",
+          "zh": "coefficient",
+          "type": "decimal(10,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "last_work_date",
+          "code": "f_t_person_d_last_work_date",
+          "zh": "lastworkdate",
+          "type": "varchar(200)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "remark",
+          "code": "f_t_person_d_remark",
+          "zh": "备注",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "analysis_dept",
+          "code": "f_t_person_d_analysis_dept",
+          "zh": "analysisdept",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "company_name_analysis",
+          "code": "f_t_person_d_company_name_analysis",
+          "zh": "company名称analysis",
+          "type": "varchar(200)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "created_at",
+          "code": "f_t_person_d_created_at",
+          "zh": "创建时间",
+          "type": "datetime",
+          "key": "",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "real": "mgmt_record_2025_ic_detail",
+      "code": "t_ic",
+      "zh": "2025收入成本明细",
+      "role": "fact",
+      "note": "2025收入成本明细",
+      "rows": 25838,
+      "columns": [
+        {
+          "real": "id",
+          "code": "f_t_ic_id",
+          "zh": "auto_increment_pk",
+          "type": "bigint(20) unsigned",
+          "key": "PRI",
+          "nullable": false
+        },
+        {
+          "real": "accounting_period",
+          "code": "f_t_ic_accounting_period",
+          "zh": "核算期间",
+          "type": "date",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "customer_name",
+          "code": "f_t_ic_customer_name",
+          "zh": "客户名称",
+          "type": "varchar(100)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "business_entity",
+          "code": "f_t_ic_business_entity",
+          "zh": "经营主体",
+          "type": "varchar(50)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "business_entity_full",
+          "code": "f_t_ic_business_entity_full",
+          "zh": "经营主体全称",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "contract_entity",
+          "code": "f_t_ic_contract_entity",
+          "zh": "合同主体",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "contract_entity_full",
+          "code": "f_t_ic_contract_entity_full",
+          "zh": "合同主体全称",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "department",
+          "code": "f_t_ic_department",
+          "zh": "部门",
+          "type": "varchar(100)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "department_manager",
+          "code": "f_t_ic_department_manager",
+          "zh": "部门负责人",
+          "type": "varchar(50)",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "sales_person",
+          "code": "f_t_ic_sales_person",
+          "zh": "销售",
+          "type": "varchar(50)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "product",
+          "code": "f_t_ic_product",
+          "zh": "产品",
+          "type": "varchar(100)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "region",
+          "code": "f_t_ic_region",
+          "zh": "区域",
+          "type": "varchar(50)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "estimated_revenue",
+          "code": "f_t_ic_estimated_revenue",
+          "zh": "预估收入",
+          "type": "decimal(16,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "invoice_amount",
+          "code": "f_t_ic_invoice_amount",
+          "zh": "开票金额",
+          "type": "decimal(16,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "invoice_date_text",
+          "code": "f_t_ic_invoice_date_text",
+          "zh": "开票日期",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "payment_amount",
+          "code": "f_t_ic_payment_amount",
+          "zh": "回款金额",
+          "type": "decimal(16,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "payment_date_text",
+          "code": "f_t_ic_payment_date_text",
+          "zh": "回款日期",
+          "type": "varchar(200)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "delivery_dept",
+          "code": "f_t_ic_delivery_dept",
+          "zh": "交付部门",
+          "type": "varchar(100)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "sales_dept",
+          "code": "f_t_ic_sales_dept",
+          "zh": "销售部门",
+          "type": "varchar(100)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "delivery_confirmed_revenue",
+          "code": "f_t_ic_delivery_confirmed_revenue",
+          "zh": "交付确认收入",
+          "type": "decimal(16,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "sales_confirmed_revenue",
+          "code": "f_t_ic_sales_confirmed_revenue",
+          "zh": "销售确认收入",
+          "type": "decimal(16,2)",
+          "key": "MUL",
+          "nullable": false
+        },
+        {
+          "real": "estimated_lawyer_fee",
+          "code": "f_t_ic_estimated_lawyer_fee",
+          "zh": "预估律师费",
+          "type": "decimal(16,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "actual_lawyer_fee",
+          "code": "f_t_ic_actual_lawyer_fee",
+          "zh": "实付律师费",
+          "type": "decimal(16,2)",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "actual_lawyer_fee_date",
+          "code": "f_t_ic_actual_lawyer_fee_date",
+          "zh": "实付律师费日期",
+          "type": "date",
+          "key": "",
+          "nullable": true
+        },
+        {
+          "real": "case_code",
+          "code": "f_t_ic_case_code",
+          "zh": "案件编码",
+          "type": "varchar(200)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "invoice_no",
+          "code": "f_t_ic_invoice_no",
+          "zh": "发票号",
+          "type": "varchar(200)",
+          "key": "MUL",
+          "nullable": true
+        },
+        {
+          "real": "created_at",
+          "code": "f_t_ic_created_at",
+          "zh": "created_at",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        },
+        {
+          "real": "updated_at",
+          "code": "f_t_ic_updated_at",
+          "zh": "updated_at",
+          "type": "datetime",
+          "key": "",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "joins": [
+    {
+      "name": "t_fact↔t_bi_sum",
+      "type": "hard",
+      "left": "t_fact",
+      "right": "t_bi_sum",
+      "on": "t_fact.f_t_fact_dept_analysis = t_bi_sum.f_t_bi_sum_dept_analysis AND t_fact.f_t_fact_customer_name_norm = t_bi_sum.f_t_bi_sum_customer_name_norm AND t_fact.f_t_fact_report_month = t_bi_sum.f_t_bi_sum_report_month AND t_fact.f_t_fact_level1_subject = t_bi_sum.f_t_bi_sum_level1_subject",
+      "note": "同源表的明细与汇总，按 部门/客户/月份/科目 关联"
+    },
+    {
+      "name": "t_fact↔t_ddate",
+      "type": "hard",
+      "left": "t_fact",
+      "right": "t_ddate",
+      "on": "t_fact.f_t_fact_report_month = t_ddate.f_t_ddate_year_month",
+      "note": "按月份串关联到日期维，获取年/季/月属性"
+    },
+    {
+      "name": "t_fact↔t_dsubj",
+      "type": "soft",
+      "left": "t_fact",
+      "right": "t_dsubj",
+      "on": "t_fact.f_t_fact_level1_subject = t_dsubj.f_t_dsubj_subject_name_norm",
+      "note": "科目归一映射（需科目名一致）"
+    },
+    {
+      "name": "t_ar↔t_fact",
+      "type": "soft",
+      "left": "t_ar",
+      "right": "t_fact",
+      "on": "t_ar.f_t_ar_customer_name = t_fact.f_t_fact_customer_name_norm AND DATE_FORMAT(t_ar.f_t_ar_snapshot_month,'%Y-%m') = DATE_FORMAT(t_fact.f_t_fact_report_month,'%Y-%m')",
+      "note": "应收明细按 客户+月份 软关联（客户名/月份格式需归一）"
+    },
+    {
+      "name": "t_fs↔t_co",
+      "type": "soft",
+      "left": "t_fs",
+      "right": "t_co",
+      "on": "t_fs.f_t_fs_company_short_name = t_co.f_t_co_name",
+      "note": "财务报表按公司简称关联公司主表"
+    },
+    {
+      "name": "t_is↔t_co",
+      "type": "hard",
+      "left": "t_is",
+      "right": "t_co",
+      "on": "t_is.f_t_is_company_id = t_co.f_t_co_id",
+      "note": "利润表按 company_id 关联公司主表"
+    },
+    {
+      "name": "t_bs↔t_co",
+      "type": "hard",
+      "left": "t_bs",
+      "right": "t_co",
+      "on": "t_bs.f_t_bs_company_id = t_co.f_t_co_id",
+      "note": "资产负债表按 company_id 关联公司主表"
+    },
+    {
+      "name": "t_cf↔t_co",
+      "type": "hard",
+      "left": "t_cf",
+      "right": "t_co",
+      "on": "t_cf.f_t_cf_company_id = t_co.f_t_co_id",
+      "note": "现金流量表按 company_id 关联公司主表"
+    }
+  ]
+}

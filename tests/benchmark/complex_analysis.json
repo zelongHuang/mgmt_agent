@@ -1,0 +1,16 @@
+[
+  {
+    "id": "override-department-priority",
+    "question": "是对金融事业部这个部门的分析，需要的是跃迁的数据，只查2025年1月到2026年3月收入、成本、毛利，不要图",
+    "expected_metrics": ["sales_amount", "cost", "gross_profit"],
+    "expected_output_type": "summary_table",
+    "expected_rules": ["table_only", "single_department", "override_department"]
+  },
+  {
+    "id": "receivable-balance-point-query",
+    "question": "帮我查询品维2026年3月份的应收账款总额",
+    "expected_metrics": ["receivable_amount"],
+    "expected_output_type": "summary_table",
+    "expected_rules": ["single_department", "point_in_time"]
+  }
+]

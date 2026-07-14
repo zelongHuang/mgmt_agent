@@ -1,0 +1,9 @@
+[
+  {
+    "id": "reason-total-vs-monthly",
+    "question": "帮我查法羽所有客户近三个月的总含税收入趋势变化图，不是分成3个月份，而是合起来三个月的总和",
+    "expected_metrics": ["tax_income"],
+    "expected_output_type": "time_series",
+    "expected_rules": ["customer_breakdown", "period_total"]
+  }
+]

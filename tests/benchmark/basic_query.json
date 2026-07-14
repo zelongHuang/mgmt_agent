@@ -1,0 +1,9 @@
+[
+  {
+    "id": "basic-month-metric-table-finance",
+    "question": "帮我生成一张表，不需要图，是对金融事业部的分析，现在我需要从2025年1月到2026年3月份每个月的收入、成本、毛利润、运营成本、管理销售费用、净利润这些指标的值，列表头是月份，行表头是指标，最后一列加上总计",
+    "expected_metrics": ["sales_amount", "cost", "gross_profit", "operation_cost", "management_sale_expense", "net_profit"],
+    "expected_output_type": "metric_row_period_column",
+    "expected_rules": ["table_only", "single_department", "monthly_columns"]
+  }
+]
